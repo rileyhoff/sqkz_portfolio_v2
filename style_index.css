@@ -1,0 +1,168 @@
+/*
+SQKZ Version 3
+Author: Riley Hoff
+*/
+
+:root {
+  --primary-color: #d80036;
+  --primary-light-color: #ff00401e;
+  --text-color: #000;
+  --bg-color: #f9f6f0;
+  --bg-color-secondary: #f9f6f0;
+  --body-font:  "IM Fell English", serif;
+  --header-font: 'EB Garamond', serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+html, body {
+   width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  font-family: var(--body-font);
+  overflow-x: hidden;
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 0;
+  z-index: 1000;
+}
+
+nav ul, nav ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+}
+
+nav ul {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding: 12px 0;
+}
+nav ul > li:first-child {
+  padding-left: 24px;
+}
+nav ul > li:last-child {
+  padding-right: 24px;
+}
+nav .pages {
+  position: sticky;
+  grid-column: 4 / 6;
+  margin-top: 128px;
+  top: 0;
+}
+nav .contact {
+  grid-column:  6;
+  text-align: right;
+}
+
+#artworks {
+  height: 100%;
+  width: 100%;
+}
+
+.left.half {
+  background-color: var(--bg-color-secondary);
+  grid-column: 1 / 4;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.right.half {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  grid-column: 4 / 7;
+  height: 100%;
+  position: relative;
+  margin-top:  50vh;
+}
+
+ .left.half img {
+  width: calc(100% - 256px);
+  height: calc(100% - 256px);
+  object-fit: contain;
+  object-position: center;
+}
+
+.left.half .art.detail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#artworks  .art.detail:hover {
+  opacity: 1;
+}
+
+.right.half  img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.right.half img:first-child {
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+  margin-left: -12px;
+}
+
+
+
+.watermark-emoji {
+  opacity: 0.5;
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  width: 24px;
+  height: auto;
+  z-index: 0;
+}
+
+.version {
+   opacity: 0.5;
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  font-size: 0.8rem;
+  color: var(--text-color);
+}
+.version p {
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Mobile Styles */
+@media screen and (max-width: 768px) {
+
+}

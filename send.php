@@ -4,37 +4,91 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Method not allowed');
 }
 
-$name = trim($_POST['name'] ?? '');
-$email = strtolower(trim($_POST['email'] ?? ''));
-$phone = trim($_POST['phone'] ?? '');
-$message = trim($_POST['message'] ?? '');
-$artwork = trim($_POST['art'] ?? '');
-$honeypot = trim($_POST['info'] ?? '');
+// --- Collect inputs ---
+$name     = trim($_POST['name']     ?? '');
+$email    = strtolower(trim($_POST['email'] ?? ''));
+$phone    = trim($_POST['phone']    ?? '');
+$message  = trim($_POST['message']  ?? '');
+$artwork  = trim($_POST['art']      ?? '');
+$honeypot = trim($_POST['info']     ?? '');
+$token    = trim($_POST['form_token'] ?? '');
+$formTs   = trim($_POST['form_ts']  ?? '');
 
+// --- Return-page allowlist ---
 $returnPage = $_POST['return_to'] ?? 'index.html';
-if (!in_array($returnPage, ['index.html', 'contact.html'], true)) {
+if (!in_array($returnPage, ['index.html', 'contact.html', 'gallery.html'], true)) {
     $returnPage = 'index.html';
 }
 
 $artParam = ctype_digit($artwork) ? $artwork : '';
 $redirect = static function (string $status) use ($returnPage, $artParam): void {
     $query = ['status' => $status];
-    if ($returnPage === 'contact.html' && $artParam !== '') {
+    if (in_array($returnPage, ['contact.html', 'gallery.html'], true) && $artParam !== '') {
         $query['art'] = $artParam;
     }
-
     header('Location: ' . $returnPage . '?' . http_build_query($query), true, 303);
     exit;
 };
 
-if ($honeypot !== '' || $name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+// --- Spam protection 1: honeypot (must be empty) ---
+if ($honeypot !== '') {
     $redirect('error');
 }
 
-$name = str_replace(["\r", "\n"], '', $name);
-$phone = str_replace(["\r", "\n"], '', $phone);
-$phoneDigits = preg_replace('/\D/', '', $phone);
+// --- Spam protection 2: JS token (empty = no JS = likely bot) ---
+// Token is btoa(reversed hostname + date string), set by JS at page load.
+// We rebuild the expected value server-side and compare.
+$expectedRaw = strrev($_SERVER['HTTP_HOST'] ?? 'sqkz.art') . date('D M j Y');
+$expectedToken = base64_encode($expectedRaw);
+if ($token === '' || !hash_equals($expectedToken, $token)) {
+    $redirect('error');
+}
 
+// --- Spam protection 3: submit time check (reject if < 3 seconds after page load) ---
+if ($formTs === '' || !ctype_digit($formTs)) {
+    $redirect('error');
+}
+$elapsedMs = (int) round(microtime(true) * 1000) - (int) $formTs;
+if ($elapsedMs < 3000) {   // submitted in under 3 seconds — almost certainly a bot
+    $redirect('error');
+}
+
+// --- Spam protection 4: IP rate limiting (max 3 submissions per hour) ---
+$rateDir  = sys_get_temp_dir() . '/sqkz_rate';
+$ip       = preg_replace('/[^a-f0-9:.]/', '', $_SERVER['REMOTE_ADDR'] ?? '');
+$rateFile = $rateDir . '/' . hash('sha256', $ip) . '.json';
+
+if (!is_dir($rateDir)) {
+    @mkdir($rateDir, 0700, true);
+}
+
+$now      = time();
+$window   = 3600;   // 1 hour
+$maxHits  = 3;
+
+$hits = [];
+if (file_exists($rateFile)) {
+    $hits = json_decode(file_get_contents($rateFile), true) ?? [];
+}
+// Drop entries outside the rolling window
+$hits = array_values(array_filter($hits, fn($t) => ($now - $t) < $window));
+
+if (count($hits) >= $maxHits) {
+    $redirect('error');
+}
+
+$hits[] = $now;
+file_put_contents($rateFile, json_encode($hits), LOCK_EX);
+
+// --- Basic field validation ---
+$name    = str_replace(["\r", "\n"], '', $name);
+$phone   = str_replace(["\r", "\n"], '', $phone);
+
+if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $redirect('error');
+}
+
+$phoneDigits = preg_replace('/\D/', '', $phone);
 if ($phone !== '' && (
     !preg_match('/^\+?[0-9().\s-]+$/', $phone) ||
     strlen($phoneDigits) < 7 ||
@@ -43,14 +97,11 @@ if ($phone !== '' && (
     $redirect('error');
 }
 
-if ($name === '' || $name === 'HenryDef') {
-    $redirect('error');
-}
-
-$emailBody = $message . "\n\n";
+// --- Send email ---
+$emailBody  = $message . "\n\n";
 $emailBody .= "---\n" . $name . "\n";
-$emailBody .= "Email: " . $email . "\n";
-$emailBody .= "Phone: " . $phone . "\n";
+$emailBody .= "Email: "      . $email   . "\n";
+$emailBody .= "Phone: "      . $phone   . "\n";
 $emailBody .= "Artwork id: " . $artwork . "\n";
 
 $headers = "From: inquiry@sqkz.art\r\n";
