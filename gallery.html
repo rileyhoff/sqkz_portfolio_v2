@@ -32,11 +32,12 @@
 <![endif]-->
 </head>
 
-<body id="body" >
+<body id="body">
   <div class="grid">
     <header>
-      <img class="logo" src="./icon/sqkzflower_sm.png" alt="" onclick="document.body.scrollTo({ top: 0, behavior: 'smooth' })">
+      <img class="logo" src="./icon/sqkzflower_sm.png" alt="">
       <div class="breadcrumbs">sqkz · paint · View All</div>
+      <a class="gallery-return-link" href="#artworks">gallery</a>
       <div class="controls">
         <button id="available-only" class="btn" type="button" aria-pressed="false">
           Available <span class="availability-indicator" aria-hidden="true"></span>
@@ -55,1082 +56,159 @@
           <span class="grid-icon grid-icon-small" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </span>
-          <input id="grid-size-slider" type="range" min="0" max="5" step="1" value="2"
-            aria-label="Artwork grid size" aria-valuetext="span 3">
+          <input id="grid-size-slider" type="range" min="0" max="5" step="1" value="2" aria-label="Artwork grid size"
+            aria-valuetext="span 3">
           <span class="grid-icon grid-icon-large" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </span>
         </div>
       </div>
     </header>
-  <nav>
+    <nav>
       <div class="fullscreen-nav-controls">
         <img src="./icon/sqkzflower_sm.png" alt="SQKZ" class="fullscreen-logo">
       </div>
-    <ul>
-      <li>
-        <ul class="pages category">
-          <li class="active paint">
-            <a href="#artworks" data-category="paint" aria-current="page" aria-controls="artworks">Paint</a>
-            <ol class="subpages">
-              <li><a href="#artworks" data-category="paint" data-subcategory="2026"
-                  aria-controls="artworks">2026 - Present</a></li>
-              <li><a href="#artworks" data-category="paint" data-subcategory="2024"
-                  aria-current="true" aria-controls="artworks">2024 - 2025</a></li>
-              <li><a href="#artworks" data-category="paint" data-subcategory="2022"
-                  aria-controls="artworks">2022 - 2023</a></li>
-              <li><a href="#artworks" data-category="paint" data-subcategory="q"
-                  aria-controls="artworks">Quarantine</a></li>
-              <li><a href="#artworks" data-category="paint" data-subcategory="thesis"
-                  aria-controls="artworks">Senior Thesis</a></li>
-              <li><a href="#artworks" data-category="paint" data-subcategory="2019"
-                  aria-controls="artworks">Past - 2020</a></li>
-              <li class="active"><a href="#artworks" data-category="paint" data-subcategory="all"
-                  aria-controls="artworks">View All</a></li>
-            </ol>
-          </li>
-          <li class="draw">
-            <a href="#artworks" data-category="draw" aria-controls="artworks">Draw</a>
-            <ol class="subpages">
-              <li><a href="#artworks" data-category="draw" data-subcategory="2024"
-                  aria-controls="artworks">2023 - Present</a></li>
-              <li><a href="#artworks" data-category="draw" data-subcategory="2022"
-                  aria-controls="artworks">2021 - 2022</a></li>
-              <li><a href="#artworks" data-category="draw" data-subcategory="2019"
-                  aria-controls="artworks">2019 - 2020</a></li>
-              <li><a href="#artworks" data-category="draw" data-subcategory="2018"
-                  aria-controls="artworks">Past - 2018</a></li>
-              <li><a href="#artworks" data-category="draw" data-subcategory="all"
-                  aria-controls="artworks">View All</a></li>
-            </ol>
-          </li>
-          <li class="misc">
-            <a href="#artworks" data-category="misc" aria-controls="artworks">Misc</a>
-            <ol class="subpages">
-              <li><a href="#artworks" data-category="misc" data-subcategory="gd"
-                  aria-controls="artworks">Digital</a></li>
-              <li><a href="#artworks" data-category="misc" data-subcategory="ln"
-                  aria-controls="artworks">Last Night</a></li>
-              <li><a href="#artworks" data-category="misc" data-subcategory="collage"
-                  aria-controls="artworks">Collages</a></li>
-              <li><a href="#artworks" data-category="misc" data-subcategory="photo"
-                  aria-controls="artworks">Photography</a></li>
-              <li><a href="#artworks" data-category="misc" data-subcategory="all"
-                  aria-controls="artworks">View All</a></li>
-            </ol>
-          </li>
-        </ul>
-      </li>
-    </ul>
-  </nav>
-  <div class="about-contact-links">
-    <span><a href="#about" id="about-link">About</a></span>
-    <span><a href="#contact" id="contact-link">Contact</a></span>
-  </div>
-  <section id="artworks">
-    <div class="artworks-empty-state" hidden>
-      <p role="status">No artworks found.</p>
-      <button id="reset-artwork-filters" class="btn" type="button">Reset Filters</button>
+      <ul>
+        <li>
+          <ul class="pages category">
+            <li class="active paint">
+              <a href="#artworks" data-category="paint" aria-current="page" aria-controls="artworks">Paint</a>
+              <ol class="subpages">
+                <li><a href="#artworks" data-category="paint" data-subcategory="2026" aria-controls="artworks">2026 -
+                    Present</a></li>
+                <li><a href="#artworks" data-category="paint" data-subcategory="2024" aria-current="true"
+                    aria-controls="artworks">2024 - 2025</a></li>
+                <li><a href="#artworks" data-category="paint" data-subcategory="2022" aria-controls="artworks">2022 -
+                    2023</a></li>
+                <li><a href="#artworks" data-category="paint" data-subcategory="q"
+                    aria-controls="artworks">Quarantine</a></li>
+                <li><a href="#artworks" data-category="paint" data-subcategory="thesis" aria-controls="artworks">Senior
+                    Thesis</a></li>
+                <li><a href="#artworks" data-category="paint" data-subcategory="2019" aria-controls="artworks">Past -
+                    2020</a></li>
+                <li class="active"><a href="#artworks" data-category="paint" data-subcategory="all"
+                    aria-controls="artworks">View All</a></li>
+              </ol>
+            </li>
+            <li class="draw">
+              <a href="#artworks" data-category="draw" aria-controls="artworks">Draw</a>
+              <ol class="subpages">
+                <li><a href="#artworks" data-category="draw" data-subcategory="2024" aria-controls="artworks">2023 -
+                    Present</a></li>
+                <li><a href="#artworks" data-category="draw" data-subcategory="2022" aria-controls="artworks">2021 -
+                    2022</a></li>
+                <li><a href="#artworks" data-category="draw" data-subcategory="2019" aria-controls="artworks">2019 -
+                    2020</a></li>
+                <li><a href="#artworks" data-category="draw" data-subcategory="2018" aria-controls="artworks">Past -
+                    2018</a></li>
+                <li><a href="#artworks" data-category="draw" data-subcategory="all" aria-controls="artworks">View
+                    All</a></li>
+              </ol>
+            </li>
+            <li class="misc">
+              <a href="#artworks" data-category="misc" aria-controls="artworks">Misc</a>
+              <ol class="subpages">
+                <li><a href="#artworks" data-category="misc" data-subcategory="gd" aria-controls="artworks">Digital</a>
+                </li>
+                <li><a href="#artworks" data-category="misc" data-subcategory="ln" aria-controls="artworks">Last
+                    Night</a></li>
+                <li><a href="#artworks" data-category="misc" data-subcategory="collage"
+                    aria-controls="artworks">Collages</a></li>
+                <li><a href="#artworks" data-category="misc" data-subcategory="photo"
+                    aria-controls="artworks">Photography</a></li>
+                <li><a href="#artworks" data-category="misc" data-subcategory="all" aria-controls="artworks">View
+                    All</a></li>
+              </ol>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="about-contact-links">
+      <span><a href="#about" id="about-link">About</a></span>
+      <span><a href="#contact" id="contact-link">Contact</a></span>
     </div>
-  </section>
-  <section id="about" hidden>
-    <div class="fullscreen-back-column">
-      <button id="about-back" type="button" aria-label="Back to artworks">← Back</button>
-    </div>
-    <img class="profile-pic" src="./imgs/profile_4.jpg" alt="Riley Hoff">
-    <div class="bio"><p>Riley Hoff is an artist based in Brookyln, NY. They have a BA in Studio Arts from University of Vermont. Their
-        work explores themes of memory, the human experience and identity, primarily though the medium of oil painting
-        and charcoal. Additional mixed media and digital works can be found in the 'misc' section.<br><br><a class="btn" href="https://www.instagram.com/sqkz_/" target="_blank" rel="noopener noreferrer">Instagram</a></p></div>
-  </section>
-  <section id="fullscreen" aria-label="Artwork details" hidden>
-    <div class="fullscreen-back-column">
-      <button id="fullscreen-back" type="button" aria-label="Back to artworks">← Back</button>
-    </div>
-  </section>
-  <section id="contact" aria-label="Contact" hidden>
-    <div class="fullscreen-back-column">
-      <button id="contact-back" type="button" aria-label="Back to artworks">← Back</button>
-    </div>
-    <div class="contact-content">
-      <div class="header">
-        <div id="contact_heading">Contact me</div>
-      </div>
-      <form action="/send" method="POST" id="contact_form" class="grid-container">
-        <div id="contact_name" class="contact-field">
-          <input type="text" name="name" id="txt_name" placeholder=" " autocomplete="name" required>
-          <label class="required" for="txt_name">Name</label>
-        </div>
-        <div id="contact_email" class="contact-field">
-          <input type="email" name="email" id="txt_email" placeholder=" " autocomplete="email" required>
-          <label class="required" for="txt_email">Email</label>
-        </div>
-        <div id="contact_phone" class="contact-field">
-          <input type="tel" name="phone" id="txt_phone" placeholder=" "
-            pattern="\+?(?=(?:\D*\d){7,15}\D*$)[0-9.\s\(\)\-]+" maxlength="20" inputmode="tel" autocomplete="tel"
-            title="Enter 7 to 15 digits. You may use spaces, hyphens, parentheses, or a leading plus sign.">
-          <label for="txt_phone">Phone (optional)</label>
-        </div>
-        <div id="contact_message" class="contact-field">
-          <textarea name="message" id="txt_message" placeholder=" " required></textarea>
-          <label class="required" for="txt_message">Message</label>
-        </div>
-        <input type="hidden" name="art" id="art_id" value="">
-        <input type="hidden" name="return_to" value="gallery.html">
-        <!-- Spam protection: honeypot (must stay empty), JS token, and load timestamp set by JS -->
-        <input type="text" name="info" id="contact_info" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-        <input type="hidden" name="form_token" id="form_token" value="">
-        <input type="hidden" name="form_ts" id="form_ts" value="">
-        <div class="contact-actions">
-          <input id="contact_submit" class="btn btn-impact" type="submit" value="Send">
-        </div>
-      </form>
-    </div>
-    <section id="inquiry-panel" class="inquiry-art" aria-label="Selected artwork" hidden>
-      <div class="header">
-        <div id="art_title" class="title"></div>
-        <div id="art_details" class="inquiry-details"></div>
-      </div>
-      <div id="art_sample">
-        <img id="sample_img" src="" alt="">
+    <section id="artworks">
+      <div class="artworks-empty-state" hidden>
+        <p role="status">No artworks found.</p>
+        <button id="reset-artwork-filters" class="btn" type="button">Reset Filters</button>
       </div>
     </section>
-  </section>
+    <section id="about" hidden>
+      <div class="fullscreen-back-column">
+        <button id="about-back" type="button" aria-label="Back to artworks">← Back</button>
+      </div>
+      <div class="bio">
+        <h2>About</h2>
+        <p>Riley Hoff is an artist based in Brookyln, NY. They have a BA in Studio Arts from University of Vermont. 
+          Their
+          work explores themes of memory, the human experience and identity, primarily though the medium of oil painting
+          and charcoal. Additional mixed media and digital works can be found in the 'misc' section.
+        </p>
+         <a
+            class="btn" href="https://www.instagram.com/sqkz_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <img class="profile-pic" src="./imgs/profile_1.webp" alt="Riley Hoff" role="button" tabindex="0"
+            aria-label="Show next profile photo">
+      </div>
+             
+    </section>
+    <section id="fullscreen" aria-label="Artwork details" hidden>
+      <div class="fullscreen-back-column">
+        <button id="fullscreen-back" type="button" aria-label="Back to artworks">← Back</button>
+      </div>
+    </section>
+    <section id="contact" aria-label="Contact" hidden>
+      <div class="fullscreen-back-column">
+        <button id="contact-back" type="button" aria-label="Back to artworks">← Back</button>
+      </div>
+      <div class="contact-content">
+        <div class="header">
+          <div id="contact_heading">Contact me</div>
+        </div>
+        <form action="/send" method="POST" id="contact_form" class="grid-container">
+          <div id="contact_name" class="contact-field">
+            <input type="text" name="name" id="txt_name" placeholder=" " autocomplete="name" required>
+            <label class="required" for="txt_name">Name</label>
+          </div>
+          <div id="contact_email" class="contact-field">
+            <input type="email" name="email" id="txt_email" placeholder=" " autocomplete="email" required>
+            <label class="required" for="txt_email">Email</label>
+          </div>
+          <div id="contact_phone" class="contact-field">
+            <input type="tel" name="phone" id="txt_phone" placeholder=" "
+              pattern="\+?(?=(?:\D*\d){7,15}\D*$)[0-9.\s\(\)\-]+" maxlength="20" inputmode="tel" autocomplete="tel"
+              title="Enter 7 to 15 digits. You may use spaces, hyphens, parentheses, or a leading plus sign.">
+            <label for="txt_phone">Phone (optional)</label>
+          </div>
+          <div id="contact_message" class="contact-field">
+            <textarea name="message" id="txt_message" placeholder=" " required></textarea>
+            <label class="required" for="txt_message">Message</label>
+          </div>
+          <input type="hidden" name="art" id="art_id" value="">
+          <input type="hidden" name="return_to" value="gallery.html">
+          <!-- Spam protection: honeypot (must stay empty), JS token, and load timestamp set by JS -->
+          <input type="text" name="info" id="contact_info" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+          <input type="hidden" name="form_token" id="form_token" value="">
+          <input type="hidden" name="form_ts" id="form_ts" value="">
+          <div class="contact-actions">
+            <input id="contact_submit" class="btn btn-impact" type="submit" value="Send">
+          </div>
+        </form>
+      </div>
+      <section id="inquiry-panel" class="inquiry-art" aria-label="Selected artwork" hidden>
+        <div class="header">
+          <div id="art_title" class="title"></div>
+          <div id="art_details" class="inquiry-details"></div>
+        </div>
+        <div id="art_sample">
+          <img id="sample_img" src="" alt="">
+        </div>
+      </section>
+    </section>
   </div>
   <h2 id="sent_msg" role="status" hidden></h2>
+  <script src="gallery.js"></script>
 </body>
-<script>
-  // --- DOM references & state ---
-  const artworksContainer = document.getElementById('artworks');
-  const availableOnlyButton = document.getElementById('available-only');
-  const resetArtworkFiltersButton = document.getElementById('reset-artwork-filters');
-  const artworksEmptyState = document.querySelector('.artworks-empty-state');
-  const mainImageViewButton = document.getElementById('main-image-view');
-  const detailImageViewButton = document.getElementById('detail-image-view');
-  const gridSizeSlider = document.getElementById('grid-size-slider');
 
-  const fullscreen = document.getElementById('fullscreen');
-  const fullscreenBackColumn = fullscreen.querySelector('.fullscreen-back-column');
-  const fullscreenBackButton = document.getElementById('fullscreen-back');
-
-  const aboutContainer = document.getElementById('about');
-  const aboutLink = document.getElementById('about-link');
-  const aboutBackButton = document.getElementById('about-back');
-
-  const contactContainer = document.getElementById('contact');
-  const contactLink = document.getElementById('contact-link');
-  const contactBackButton = document.getElementById('contact-back');
-  const inquiryPanel = document.getElementById('inquiry-panel');
-  const artTitleElement = document.getElementById('art_title');
-  const artDetailsElement = document.getElementById('art_details');
-  const sampleImage = document.getElementById('sample_img');
-  const artIdInput = document.getElementById('art_id');
-  const contactHeading = document.getElementById('contact_heading');
-  const contactNameInput = document.getElementById('txt_name');
-  const contactMessageInput = document.getElementById('txt_message');
-
-  const navigation = document.querySelector('nav');
-  const categoryLinks = [...document.querySelectorAll('.category > li > a[data-category]')];
-  const subcategoryLinks = [...document.querySelectorAll('.subpages a[data-subcategory]')];
-  const breadcrumbs = document.querySelector('.breadcrumbs');
-  const pageHeader = document.querySelector('header');
-  const statusMessage = document.getElementById('sent_msg');
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobileViewport = window.matchMedia('(max-width: 767px)');
-
-  let showAvailableOnly = false;
-  let showDetailImages = false;
-  let currentCategory;
-  let currentSubcategory = 'all';
-  let fullscreenReturnScrollY = 0;
-  let lastOpenedArtwork;
-  let lastContactTrigger;
-
-  // --- Header visibility & sizing ---
-  let previousScrollTop = document.body.scrollTop;
-  let headerUpdatePending = false;
-  let mouseY = Infinity;
-  let mobileDockInteractionUntil = 0;
-  let topEdgeRevealActive = false;
-  let topEdgeHideTimeout;
-
-  const setHeaderHidden = (hidden) => {
-    pageHeader.classList.toggle('is-hidden', hidden);
-    document.body.classList.toggle('header-hidden', hidden);
-  };
-
-  const getHeaderHideThreshold = () => (mobileViewport.matches ? 0 : pageHeader.offsetHeight);
-
-  const isHeaderRevealActive = () => pageHeader.matches(':hover')
-    || mouseY <= 20
-    || (mobileViewport.matches && performance.now() < mobileDockInteractionUntil);
-
-  const holdMobileDockVisible = () => {
-    if (!mobileViewport.matches) return;
-    mobileDockInteractionUntil = performance.now() + 1500;
-    setHeaderHidden(false);
-  };
-
-  document.querySelectorAll('nav, header .controls').forEach((dockControl) => {
-    ['pointerdown', 'pointermove', 'pointerup', 'click', 'input', 'change', 'keydown', 'focusin']
-      .forEach((eventType) => {
-        dockControl.addEventListener(eventType, holdMobileDockVisible, { passive: true });
-      });
-  });
-
-  const updateHeaderVisibility = () => {
-    const scrollTop = document.body.scrollTop;
-    const scrollDirection = scrollTop - previousScrollTop;
-    pageHeader.classList.toggle('is-scrolled', scrollTop > 0);
-
-    if (scrollTop <= getHeaderHideThreshold() || isHeaderRevealActive()) {
-      setHeaderHidden(false);
-    } else if (scrollDirection > 0) {
-      setHeaderHidden(true);
-    } else if (scrollDirection < 0) {
-      setHeaderHidden(false);
-    }
-
-    previousScrollTop = scrollTop;
-    headerUpdatePending = false;
-  };
-
-  pageHeader.addEventListener('mouseenter', () => setHeaderHidden(false));
-  document.addEventListener('mousemove', (event) => {
-    mouseY = event.clientY;
-    if (mouseY <= 20) {
-      topEdgeRevealActive = true;
-      window.clearTimeout(topEdgeHideTimeout);
-      setHeaderHidden(false);
-    } else if (topEdgeRevealActive) {
-      window.clearTimeout(topEdgeHideTimeout);
-      topEdgeHideTimeout = window.setTimeout(() => {
-        if (mouseY <= 20 || pageHeader.matches(':hover')) return;
-        topEdgeRevealActive = false;
-        if (document.body.scrollTop > getHeaderHideThreshold()) setHeaderHidden(true);
-      }, 240);
-    }
-  }, { passive: true });
-
-  document.body.addEventListener('scroll', () => {
-    if (headerUpdatePending) return;
-    headerUpdatePending = true;
-    requestAnimationFrame(updateHeaderVisibility);
-  }, { passive: true });
-
-  const syncHeaderHeight = () => {
-    document.body.style.setProperty('--sticky-header-height', `${pageHeader.offsetHeight}px`);
-  };
-  new ResizeObserver(syncHeaderHeight).observe(pageHeader);
-  syncHeaderHeight();
-  pageHeader.classList.toggle('is-scrolled', previousScrollTop > 0);
-
-  // --- Artwork image helpers & grid rendering ---
-  const STATUS_LABELS = {
-    available: 'Available',
-    sold: 'Sold',
-    hold: 'On hold',
-    nfs: 'Not for sale'
-  };
-
-  const getArtworkStatus = (price) => {
-    if (price === 1111 || price === 'sold') return 'sold';
-    if (price === 1 || price === 'hold') return 'hold';
-    if (price === 0 || price === 'NFS') return 'nfs';
-    return 'available';
-  };
-
-  const setImageSource = (image, source) => {
-    if (image.getAttribute('src') !== source) image.classList.remove('is-loaded');
-    image.src = source;
-  };
-
-  const getDetailImageSources = (artwork, imageNumber) => {
-    const artworkPath = `./imgs/${artwork.section}`;
-    const dotIndex = artwork.file.lastIndexOf('.');
-    const fileStem = dotIndex >= 0 ? artwork.file.slice(0, dotIndex) : artwork.file;
-    const ext = dotIndex >= 0 ? artwork.file.slice(dotIndex).toLowerCase() : '.jpg';
-    const detailExt = ext === '.avif' ? '.avif' : '.jpg';
-    const altExt = detailExt === '.avif' ? '.jpg' : '.avif';
-    const detailDir = `${artworkPath}/details`;
-
-    return [...new Set([
-      `${detailDir}/${fileStem}/${imageNumber}${detailExt}`,
-      `${detailDir}/${fileStem}/${imageNumber}${altExt}`,
-      `${detailDir}/${fileStem}/${imageNumber}.JPG`,
-      `${detailDir}/${artwork.file}/${imageNumber}.jpg`,
-      `${detailDir}/${artwork.file}/${imageNumber}.avif`,
-      `${detailDir}/${artwork.file}/${imageNumber}.JPG`
-    ])];
-  };
-
-  const createArtworkFigure = (artwork, index) => {
-    const artworkStatus = getArtworkStatus(artwork.price);
-    const artworkPath = `./imgs/${artwork.section}`;
-    const imageSrc = `${artworkPath}/${artwork.file}`;
-    const detailSources = artwork.detail_imgs ? getDetailImageSources(artwork, 1) : [];
-
-    const figure = document.createElement('figure');
-    figure.className = 'artwork';
-    figure.tabIndex = 0;
-    figure.setAttribute('role', 'button');
-    figure.setAttribute('aria-label', `View artwork: ${artwork.title}`);
-    figure.dataset.artworkId = artwork.id;
-    figure.dataset.section = artwork.section;
-    figure.dataset.subsection = artwork.subsection;
-    figure.dataset.available = String(artworkStatus === 'available');
-    figure.dataset.status = artworkStatus;
-
-    const image = document.createElement('img');
-    image.alt = artwork.title;
-    image.srcset = `${artworkPath}/500px/${artwork.file} 500w, `
-      + `${artworkPath}/1000px/${artwork.file} 1000w, `
-      + `${imageSrc} 1700w`;
-    image.sizes = '(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw';
-    image.dataset.mainSrc = imageSrc;
-    image.dataset.mainSrcset = image.srcset;
-    image.dataset.detailSources = JSON.stringify(detailSources);
-    image.dataset.detailIndex = '-1';
-    image.loading = index < 4 ? 'eager' : 'lazy';
-    image.fetchPriority = index < 4 ? 'high' : 'auto';
-    image.decoding = 'async';
-
-    image.addEventListener('load', () => {
-      requestAnimationFrame(() => {
-        image.classList.add('is-loaded');
-        figure.classList.add('is-loaded');
-      });
-    });
-
-    image.addEventListener('animationend', (event) => {
-      if (event.animationName === 'artwork-enter') {
-        figure.classList.remove('is-filter-entering');
-      }
-    });
-
-    image.addEventListener('error', () => {
-      const detailIndex = Number(image.dataset.detailIndex);
-      if (showDetailImages && detailIndex >= 0) {
-        const nextIndex = detailIndex + 1;
-        if (nextIndex < detailSources.length) {
-          image.dataset.detailIndex = String(nextIndex);
-          setImageSource(image, detailSources[nextIndex]);
-          return;
-        }
-        image.dataset.detailIndex = '-1';
-      }
-
-      image.removeAttribute('srcset');
-      image.dataset.mainSrcset = '';
-      setImageSource(image, imageSrc);
-    });
-
-    setImageSource(image, imageSrc);
-    figure.append(image);
-    figure.addEventListener('click', () => openArtwork(figure));
-    figure.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openArtwork(figure);
-      }
-    });
-
-    return figure;
-  };
-
-  artworks.forEach((artwork, index) => {
-    if (!artwork.file || !artwork.section) return;
-    artworksContainer.append(createArtworkFigure(artwork, index));
-  });
-
-  const createViewerImage = (sources, alt, className, loading, imageOptions = {}) => {
-    const image = document.createElement('img');
-    let sourceIndex = 0;
-
-    image.alt = alt;
-    image.className = className;
-    image.loading = loading;
-    image.decoding = 'async';
-    if (imageOptions.fetchPriority) image.fetchPriority = imageOptions.fetchPriority;
-    if (imageOptions.sizes) image.sizes = imageOptions.sizes;
-    if (imageOptions.srcset) image.srcset = imageOptions.srcset;
-
-    image.addEventListener('error', () => {
-      sourceIndex += 1;
-      if (sourceIndex < sources.length) {
-        image.removeAttribute('srcset');
-        image.src = sources[sourceIndex];
-      } else {
-        image.closest('figure, button')?.setAttribute('hidden', '');
-      }
-    });
-
-    image.src = sources[0];
-    return image;
-  };
-
-  // --- URL & overlay helpers ---
-  const updateUrl = (hash, { subcategory, art } = {}) => {
-    const url = new URL(window.location.href);
-    url.hash = hash;
-
-    if (art !== undefined && art !== null) {
-      url.searchParams.set('art', String(art));
-    } else {
-      url.searchParams.delete('art');
-    }
-
-    if (subcategory !== undefined) {
-      if (subcategory === 'all') {
-        url.searchParams.delete('subcategory');
-      } else {
-        url.searchParams.set('subcategory', subcategory);
-      }
-    }
-
-    window.history.replaceState(window.history.state, '', url.href);
-  };
-
-  const overlayCloseHandlers = new WeakMap();
-
-  const clearOverlayClosing = (overlay) => {
-    const pendingHandler = overlayCloseHandlers.get(overlay);
-    if (pendingHandler) {
-      overlay.removeEventListener('animationend', pendingHandler);
-      overlayCloseHandlers.delete(overlay);
-    }
-    overlay.classList.remove('fullscreen-closing');
-  };
-
-  const syncOverlayBodyState = () => {
-    const hasOverlayOpen = !fullscreen.hidden || !aboutContainer.hidden || !contactContainer.hidden;
-    document.body.classList.toggle('fullscreen-active', hasOverlayOpen);
-  };
-
-  const setCategoryNavActive = (isActive) => {
-    if (!currentCategory) return;
-    document.querySelector(`.category .${currentCategory}`)?.classList.toggle('active', isActive);
-  };
-
-  const setNavLinkActive = (link, isActive) => {
-    link.classList.toggle('active', isActive);
-    if (isActive) {
-      link.setAttribute('aria-current', 'page');
-    } else {
-      link.removeAttribute('aria-current');
-    }
-  };
-
-  const closeOverlay = (overlay, onFinish) => {
-    if (overlay.hidden || overlay.classList.contains('fullscreen-closing')) return;
-    if (reducedMotion.matches) {
-      onFinish();
-      return;
-    }
-
-    overlay.classList.add('fullscreen-closing');
-    const handleAnimationEnd = (event) => {
-      if (event.target !== overlay || event.animationName !== 'fullscreen-fall') return;
-      overlay.removeEventListener('animationend', handleAnimationEnd);
-      overlayCloseHandlers.delete(overlay);
-      onFinish();
-    };
-    overlayCloseHandlers.set(overlay, handleAnimationEnd);
-    overlay.addEventListener('animationend', handleAnimationEnd);
-  };
-
-  const resetFullscreenState = () => {
-    clearOverlayClosing(fullscreen);
-    fullscreen.hidden = true;
-    fullscreen.replaceChildren(fullscreenBackColumn);
-  };
-
-  const resetAboutState = () => {
-    clearOverlayClosing(aboutContainer);
-    aboutContainer.hidden = true;
-    setNavLinkActive(aboutLink, false);
-  };
-
-  const setInquiryArtwork = (artwork) => {
-    if (!artwork) {
-      if (contactContainer.classList.contains('has-inquiry')) {
-        contactMessageInput.value = '';
-      }
-      contactContainer.classList.remove('has-inquiry');
-      contactHeading.textContent = 'Contact me';
-      inquiryPanel.hidden = true;
-      artIdInput.value = '';
-      artTitleElement.textContent = '';
-      artDetailsElement.textContent = '';
-      sampleImage.onerror = null;
-      sampleImage.removeAttribute('src');
-      sampleImage.alt = '';
-      return;
-    }
-
-    const fallbackSrc = `./imgs/${artwork.section}/${artwork.file}`;
-    const artworkName = artwork.title || 'this piece';
-    contactContainer.classList.add('has-inquiry');
-    contactHeading.textContent = 'Art inquiry';
-    contactMessageInput.value = `Hello, I'm interested in purchasing the artwork '${artworkName}'. Is it still available?`;
-    artIdInput.value = String(artwork.id);
-    artTitleElement.textContent = artwork.title || '';
-    artDetailsElement.textContent = [artwork.dimensions, artwork.medium].filter(Boolean).join(' · ');
-    sampleImage.alt = artwork.title || '';
-    sampleImage.onerror = () => {
-      sampleImage.onerror = null;
-      if (sampleImage.getAttribute('src') !== fallbackSrc) sampleImage.src = fallbackSrc;
-    };
-    sampleImage.src = `./imgs/${artwork.section}/500px/${artwork.file}`;
-    inquiryPanel.hidden = false;
-  };
-
-  const resetContactState = () => {
-    clearOverlayClosing(contactContainer);
-    contactContainer.hidden = true;
-    setNavLinkActive(contactLink, false);
-    setInquiryArtwork(null);
-  };
-
-  const closeFullscreen = () => closeOverlay(fullscreen, () => {
-    resetFullscreenState();
-    syncOverlayBodyState();
-    window.scrollTo(0, fullscreenReturnScrollY);
-    lastOpenedArtwork?.focus({ preventScroll: true });
-  });
-
-  const closeAbout = () => {
-    if (aboutContainer.hidden || aboutContainer.classList.contains('fullscreen-closing')) return;
-    setNavLinkActive(aboutLink, false);
-    closeOverlay(aboutContainer, () => {
-      resetAboutState();
-      syncOverlayBodyState();
-      setCategoryNavActive(true);
-      if (currentCategory) updateUrl(currentCategory, { subcategory: currentSubcategory });
-    });
-  };
-
-  const closeContact = () => {
-    if (contactContainer.hidden || contactContainer.classList.contains('fullscreen-closing')) return;
-    setNavLinkActive(contactLink, false);
-    closeOverlay(contactContainer, () => {
-      resetContactState();
-      syncOverlayBodyState();
-      setCategoryNavActive(true);
-      if (currentCategory) updateUrl(currentCategory, { subcategory: currentSubcategory });
-      if (lastContactTrigger?.isConnected) lastContactTrigger.focus({ preventScroll: true });
-      lastContactTrigger = null;
-    });
-  };
-
-  const openAbout = () => {
-    if (!fullscreen.hidden) resetFullscreenState();
-    if (!contactContainer.hidden) resetContactState();
-    clearOverlayClosing(aboutContainer);
-    aboutContainer.hidden = false;
-    setNavLinkActive(aboutLink, true);
-    syncOverlayBodyState();
-    setCategoryNavActive(false);
-    updateUrl('about');
-  };
-
-  const openContact = (artwork = null, triggerElement = null) => {
-    if (!fullscreen.hidden) resetFullscreenState();
-    if (!aboutContainer.hidden) resetAboutState();
-    clearOverlayClosing(contactContainer);
-    lastContactTrigger = triggerElement;
-    setInquiryArtwork(artwork);
-    contactContainer.hidden = false;
-    contactContainer.scrollTop = 0;
-    setNavLinkActive(contactLink, true);
-    syncOverlayBodyState();
-    updateUrl('contact', { art: artwork?.id ?? null });
-    setCategoryNavActive(false);
-    (contactNameInput || contactBackButton).focus({ preventScroll: true });
-  };
-
-  // --- Fullscreen artwork viewer ---
-  const openArtwork = (artworkFigure) => {
-    const artwork = artworks.find((item) => String(item.id) === artworkFigure.dataset.artworkId);
-    if (!artwork) return;
-
-    if (!aboutContainer.hidden) resetAboutState();
-    if (!contactContainer.hidden) resetContactState();
-    clearOverlayClosing(fullscreen);
-
-    lastOpenedArtwork = artworkFigure;
-    fullscreenReturnScrollY = window.scrollY;
-    fullscreen.replaceChildren(fullscreenBackColumn);
-
-    const thumbnails = document.createElement('div');
-    const gallery = document.createElement('div');
-    const information = document.createElement('div');
-    thumbnails.className = 'fullscreen-thumbnails';
-    thumbnails.setAttribute('aria-label', 'Artwork images');
-    gallery.className = 'fullscreen-gallery';
-    information.className = 'fullscreen-information';
-
-    const imageEntries = [{
-      alt: artwork.title,
-      sources: [`./imgs/${artwork.section}/500px/${artwork.file}`, `./imgs/${artwork.section}/${artwork.file}`],
-      main: true
-    }];
-    const detailCount = Number(artwork.detail_imgs) || 0;
-    for (let imageNumber = 1; imageNumber <= detailCount; imageNumber += 1) {
-      imageEntries.push({
-        alt: `${artwork.title}, detail ${imageNumber}`,
-        sources: getDetailImageSources(artwork, imageNumber),
-        main: false
-      });
-    }
-
-    const imageFigures = [];
-    const imageThumbnails = [];
-    let activeImageIndex = -1;
-    const setActiveImage = (index) => {
-      if (index === activeImageIndex) return;
-      imageThumbnails[activeImageIndex]?.removeAttribute('aria-current');
-      imageThumbnails[index]?.setAttribute('aria-current', 'true');
-      activeImageIndex = index;
-    };
-
-    imageEntries.forEach((entry, index) => {
-      const imageFigure = document.createElement('figure');
-      imageFigure.className = 'fullscreen-image';
-      imageFigure.id = `fullscreen-image-${index}`;
-      imageFigure.append(createViewerImage(
-        entry.sources,
-        entry.alt,
-        'fullscreen-art-image',
-        index === 0 ? 'eager' : 'lazy',
-        entry.main ? {
-          fetchPriority: 'high',
-          sizes: '(min-width: 1200px) 58vw, 100vw',
-          srcset: `${entry.sources[0]} 500w, ${entry.sources[1]} 1700w`
-        } : {}
-      ));
-      gallery.append(imageFigure);
-
-      const thumbnail = document.createElement('button');
-      thumbnail.className = 'fullscreen-thumbnail';
-      thumbnail.type = 'button';
-      thumbnail.setAttribute('aria-label', index === 0 ? 'Main artwork image' : `View detail ${index}`);
-      thumbnail.setAttribute('aria-controls', imageFigure.id);
-      thumbnail.append(createViewerImage(
-        entry.sources,
-        '',
-        'fullscreen-thumbnail-image',
-        index < 3 ? 'eager' : 'lazy'
-      ));
-      thumbnail.addEventListener('click', () => {
-        setActiveImage(index);
-        const imageBounds = imageFigure.getBoundingClientRect();
-        const galleryBounds = gallery.getBoundingClientRect();
-        const scrollTarget = mobileViewport.matches
-          ? { left: gallery.scrollLeft + imageBounds.left - galleryBounds.left }
-          : { top: gallery.scrollTop + imageBounds.top - galleryBounds.top - 24 };
-        gallery.scrollTo({
-          ...scrollTarget,
-          behavior: reducedMotion.matches ? 'auto' : 'smooth'
-        });
-      });
-
-      imageFigures.push(imageFigure);
-      imageThumbnails.push(thumbnail);
-      thumbnails.append(thumbnail);
-    });
-
-    setActiveImage(0);
-    gallery.addEventListener('scroll', () => {
-      const galleryBounds = gallery.getBoundingClientRect();
-      const isHorizontal = mobileViewport.matches;
-      const galleryCenter = isHorizontal
-        ? galleryBounds.left + gallery.clientWidth / 2
-        : galleryBounds.top + gallery.clientHeight / 2;
-      let closestIndex = -1;
-      let closestDistance = Infinity;
-
-      imageFigures.forEach((imageFigure, index) => {
-        if (imageFigure.hidden) return;
-        const bounds = imageFigure.getBoundingClientRect();
-        const start = isHorizontal ? bounds.left : bounds.top;
-        const end = isHorizontal ? bounds.right : bounds.bottom;
-        const distance = galleryCenter < start
-          ? start - galleryCenter
-          : galleryCenter > end
-            ? galleryCenter - end
-            : 0;
-        if (distance < closestDistance) {
-          closestIndex = index;
-          closestDistance = distance;
-        }
-      });
-
-      if (closestIndex >= 0) setActiveImage(closestIndex);
-    }, { passive: true });
-
-    const title = document.createElement('h1');
-    title.className = 'fullscreen-title';
-    title.textContent = artwork.title;
-
-    const dimensions = document.createElement('p');
-    dimensions.textContent = artwork.dimensions?.replace(/(\d)\s*in\b/i, '$1 in') || '';
-
-    const medium = document.createElement('p');
-    medium.textContent = artwork.medium || '';
-
-    const status = document.createElement('p');
-    status.className = `fullscreen-status ${artworkFigure.dataset.status}`;
-    status.textContent = STATUS_LABELS[artworkFigure.dataset.status] || 'Available';
-
-    information.append(title, dimensions, medium, status);
-
-    if (artworkFigure.dataset.status === 'available' || artworkFigure.dataset.status === 'hold') {
-      const inquireLink = document.createElement('a');
-      inquireLink.className = 'fullscreen-inquire btn btn-impact';
-      inquireLink.href = `?art=${encodeURIComponent(artwork.id)}#contact`;
-      inquireLink.textContent = 'inquire';
-      inquireLink.addEventListener('click', (event) => {
-        event.preventDefault();
-        openContact(artwork, inquireLink);
-      });
-      information.append(inquireLink);
-    }
-
-    if (mobileViewport.matches) {
-      fullscreen.append(gallery, thumbnails, information);
-    } else {
-      fullscreen.append(thumbnails, gallery, information);
-    }
-    fullscreen.hidden = false;
-    syncOverlayBodyState();
-    fullscreenBackButton.focus({ preventScroll: true });
-  };
-
-  fullscreenBackButton.addEventListener('click', closeFullscreen);
-  aboutBackButton.addEventListener('click', closeAbout);
-  contactBackButton.addEventListener('click', closeContact);
-  aboutLink.addEventListener('click', (event) => {
-    event.preventDefault();
-    openAbout();
-  });
-  contactLink.addEventListener('click', (event) => {
-    event.preventDefault();
-    openContact(null, contactLink);
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    closeFullscreen();
-    closeAbout();
-    closeContact();
-  });
-
-  // --- Filtering & navigation ---
-  const updateSubpageScrollHint = () => {
-    const subpages = navigation.querySelector('.category > .active .subpages');
-    const hasMoreRight = mobileViewport.matches
-      && subpages
-      && subpages.scrollLeft + subpages.clientWidth < subpages.scrollWidth - 1;
-    navigation.classList.toggle('has-subpage-scroll-hint', Boolean(hasMoreRight));
-  };
-
-  navigation.querySelectorAll('.subpages').forEach((subpages) => {
-    subpages.addEventListener('scroll', updateSubpageScrollHint, { passive: true });
-  });
-  window.addEventListener('resize', updateSubpageScrollHint);
-
-  const filterArtworks = (category, subcategory = 'all') => {
-    currentCategory = category;
-    currentSubcategory = subcategory;
-    const visibleArtworks = [];
-
-    artworksContainer.querySelectorAll('.artwork').forEach((artwork) => {
-      const isVisible = artwork.dataset.section === category
-        && (subcategory === 'all' || artwork.dataset.subsection === subcategory)
-        && (!showAvailableOnly || artwork.dataset.available === 'true');
-      artwork.classList.remove('is-filter-entering');
-      artwork.hidden = !isVisible;
-      if (isVisible) visibleArtworks.push(artwork);
-    });
-    artworksEmptyState.hidden = visibleArtworks.length > 0;
-
-    if (!reducedMotion.matches && visibleArtworks.length) {
-      void artworksContainer.offsetWidth;
-      visibleArtworks.forEach((artwork) => {
-        const image = artwork.querySelector('img');
-        if (!image) return;
-        image.classList.remove('is-view-switch');
-        if (image.complete && image.naturalWidth > 0) {
-          image.classList.add('is-loaded');
-          artwork.classList.add('is-loaded', 'is-filter-entering');
-        }
-      });
-    }
-
-    categoryLinks.forEach((link) => {
-      const isActive = link.dataset.category === category;
-      const categoryItem = link.closest('li');
-      categoryItem.classList.toggle('active', isActive);
-      if (isActive) {
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-
-      categoryItem.querySelectorAll('.subpages a[data-subcategory]').forEach((subcategoryLink) => {
-        const isSelected = isActive && subcategoryLink.dataset.subcategory === subcategory;
-        subcategoryLink.closest('li').classList.toggle('active', isSelected);
-        if (isSelected) {
-          subcategoryLink.setAttribute('aria-current', 'true');
-        } else {
-          subcategoryLink.removeAttribute('aria-current');
-        }
-      });
-    });
-
-    const activeCategory = categoryLinks.find((link) => link.dataset.category === category);
-    const activeSubcategory = activeCategory?.parentElement.querySelector(
-      `.subpages a[data-subcategory="${subcategory}"]`
-    );
-    if (activeCategory && breadcrumbs) {
-      breadcrumbs.textContent = `sqkz · ${category} · ${activeSubcategory?.textContent.trim() ?? 'View All'}`;
-    }
-
-    updateUrl(category, { subcategory });
-    updateSubpageScrollHint();
-  };
-
-  const selectCategoryFilter = (category, subcategory = 'all') => {
-    closeFullscreen();
-    closeAbout();
-    closeContact();
-    filterArtworks(category, subcategory);
-  };
-
-  categoryLinks.forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      selectCategoryFilter(link.dataset.category, 'all');
-    });
-  });
-
-  subcategoryLinks.forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      selectCategoryFilter(link.dataset.category, link.dataset.subcategory);
-    });
-  });
-
-  availableOnlyButton.addEventListener('click', () => {
-    showAvailableOnly = !showAvailableOnly;
-    availableOnlyButton.setAttribute('aria-pressed', String(showAvailableOnly));
-    filterArtworks(currentCategory, currentSubcategory);
-  });
-
-  resetArtworkFiltersButton.addEventListener('click', () => {
-    showAvailableOnly = false;
-    availableOnlyButton.setAttribute('aria-pressed', 'false');
-    filterArtworks(currentCategory, 'all');
-  });
-
-  const setImageView = (showDetails) => {
-    showDetailImages = showDetails;
-    mainImageViewButton.setAttribute('aria-pressed', String(!showDetails));
-    detailImageViewButton.setAttribute('aria-pressed', String(showDetails));
-
-    artworksContainer.querySelectorAll('.artwork img').forEach((image) => {
-      const detailSources = JSON.parse(image.dataset.detailSources);
-      image.closest('.artwork')?.classList.remove('is-filter-entering');
-      image.classList.add('is-view-switch');
-
-      if (showDetails && detailSources.length) {
-        const bounds = image.closest('.artwork').getBoundingClientRect();
-        if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
-          image.loading = 'eager';
-          image.fetchPriority = 'high';
-        }
-        image.removeAttribute('srcset');
-        image.dataset.detailIndex = '0';
-        setImageSource(image, detailSources[0]);
-      } else {
-        image.dataset.detailIndex = '-1';
-        image.srcset = image.dataset.mainSrcset;
-        setImageSource(image, image.dataset.mainSrc);
-      }
-    });
-  };
-
-  mainImageViewButton.addEventListener('click', () => setImageView(false));
-  detailImageViewButton.addEventListener('click', () => setImageView(true));
-
-  // --- Grid size slider ---
-  const desktopColumnSpans = [1, 2, 3, 4, 6, 12];
-  const mobileColumnSpans = [1, 2, 4];
-  const getColumnSpans = () => (mobileViewport.matches ? mobileColumnSpans : desktopColumnSpans);
-  let activeColumnSpans = getColumnSpans();
-  let currentGridSizeIndex = -1;
-
-  gridSizeSlider.min = '0';
-  gridSizeSlider.max = String(activeColumnSpans.length - 1);
-  gridSizeSlider.step = '1';
-  if (mobileViewport.matches) gridSizeSlider.value = '1';
-
-  const updateGridSize = (animate = true) => {
-    const gridSizeIndex = Math.max(
-      0,
-      Math.min(activeColumnSpans.length - 1, Math.round(Number(gridSizeSlider.value)))
-    );
-    if (gridSizeIndex === currentGridSizeIndex) return;
-    currentGridSizeIndex = gridSizeIndex;
-
-    const visibleArtworks = [...artworksContainer.querySelectorAll('.artwork:not([hidden])')];
-    const initialRects = animate && !reducedMotion.matches
-      ? new Map(visibleArtworks.map((artwork) => {
-        artwork.getAnimations().forEach((animation) => animation.cancel());
-        return [artwork, artwork.getBoundingClientRect()];
-      }))
-      : null;
-
-    const columnSpan = activeColumnSpans[gridSizeIndex];
-    artworksContainer.style.setProperty('--artwork-span', String(columnSpan));
-    const mobileColumnCount = Math.floor(4 / columnSpan);
-    gridSizeSlider.setAttribute(
-      'aria-valuetext',
-      mobileViewport.matches
-        ? `${mobileColumnCount} column${mobileColumnCount === 1 ? '' : 's'}`
-        : `span ${columnSpan}`
-    );
-
-    if (!initialRects) return;
-
-    requestAnimationFrame(() => {
-      visibleArtworks.forEach((artwork) => {
-        const first = initialRects.get(artwork);
-        const last = artwork.getBoundingClientRect();
-        if (!first || !last.width || !last.height) return;
-
-        const translateX = first.left - last.left;
-        const translateY = first.top - last.top;
-        const scaleX = first.width / last.width;
-        const scaleY = first.height / last.height;
-        if (Math.abs(translateX) < 1 && Math.abs(translateY) < 1
-          && Math.abs(scaleX - 1) < 0.01 && Math.abs(scaleY - 1) < 0.01) return;
-
-        artwork.animate([
-          {
-            transform: `translate(${translateX}px, ${translateY}px) scale(${scaleX}, ${scaleY})`,
-            transformOrigin: 'top left'
-          },
-          { transform: 'none', transformOrigin: 'top left' }
-        ], {
-          duration: 400,
-          easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)'
-        });
-      });
-    });
-  };
-
-  const syncGridSizeScale = () => {
-    const nextColumnSpans = getColumnSpans();
-    if (nextColumnSpans === activeColumnSpans) return;
-
-    const currentRange = activeColumnSpans.length - 1;
-    const normalizedValue = currentRange > 0 ? Number(gridSizeSlider.value) / currentRange : 0;
-    activeColumnSpans = nextColumnSpans;
-    gridSizeSlider.min = '0';
-    gridSizeSlider.max = String(activeColumnSpans.length - 1);
-    gridSizeSlider.step = '1';
-    gridSizeSlider.value = String(Math.round(normalizedValue * (activeColumnSpans.length - 1)));
-    currentGridSizeIndex = -1;
-    updateGridSize(false);
-  };
-
-  window.addEventListener('resize', syncGridSizeScale);
-  gridSizeSlider.addEventListener('input', () => updateGridSize());
-  gridSizeSlider.addEventListener('change', () => {
-    gridSizeSlider.value = String(Math.round(Number(gridSizeSlider.value)));
-  });
-  gridSizeSlider.addEventListener('keydown', (event) => {
-    const currentIndex = Math.round(Number(gridSizeSlider.value));
-    const keyIncrements = {
-      ArrowRight: 1,
-      ArrowUp: 1,
-      ArrowLeft: -1,
-      ArrowDown: -1,
-      PageUp: 2,
-      PageDown: -2
-    };
-    let nextIndex;
-    if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = activeColumnSpans.length - 1;
-    else if (Object.hasOwn(keyIncrements, event.key)) nextIndex = currentIndex + keyIncrements[event.key];
-    else return;
-
-    event.preventDefault();
-    gridSizeSlider.value = String(Math.max(0, Math.min(activeColumnSpans.length - 1, nextIndex)));
-    gridSizeSlider.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  updateGridSize(false);
-
-  // --- Initialization & status toast ---
-  const initialHash = window.location.hash;
-  const searchParams = new URLSearchParams(window.location.search);
-  const initialArtId = searchParams.get('art');
-  const subcategoryFromUrl = searchParams.get('subcategory');
-  const selectedCategory = document.querySelector('.category > li.active > a[data-category]')?.dataset.category;
-  const selectedSubcategory = document.querySelector(
-    '.category > li.active .subpages li.active > a[data-subcategory]'
-  )?.dataset.subcategory;
-  const categoryFromUrl = categoryLinks.find(
-    (link) => link.dataset.category === initialHash.slice(1)
-  )?.dataset.category;
-  const validSubcategoryFromUrl = Boolean(categoryFromUrl && subcategoryLinks.some(
-    (link) => link.dataset.category === categoryFromUrl && link.dataset.subcategory === subcategoryFromUrl
-  ));
-
-  const initialCategory = categoryFromUrl ?? selectedCategory;
-  const initialSubcategory = categoryFromUrl
-    ? (validSubcategoryFromUrl ? subcategoryFromUrl : 'all')
-    : selectedSubcategory ?? 'all';
-
-  if (initialCategory) filterArtworks(initialCategory, initialSubcategory);
-  if (initialHash === '#contact') {
-    const initialArtwork = initialArtId !== null
-      ? artworks.find((item) => String(item.id) === initialArtId) ?? null
-      : null;
-    openContact(initialArtwork);
-  } else if (initialHash === '#about') {
-    openAbout();
-  }
-
-  // --- Spam protection: set JS token and load timestamp on the contact form ---
-  // Bots that don't execute JS will submit empty values, which PHP rejects.
-  (() => {
-    const tokenField = document.getElementById('form_token');
-    const tsField    = document.getElementById('form_ts');
-    if (tokenField && tsField) {
-      // Simple deterministic token: reversed hostname + date string, base64-encoded.
-      const raw = [...location.hostname].reverse().join('') + new Date().toDateString();
-      tokenField.value = btoa(raw);
-      tsField.value = Date.now();
-    }
-  })();
-
-  const STATUS_MESSAGES = {
-    sent: 'Your message was sent. Thank you for your interest! ♥',
-    error: 'There was a problem sending your message. Please try again.'
-  };
-  const submissionStatus = searchParams.get('status');
-  if (statusMessage && Object.hasOwn(STATUS_MESSAGES, submissionStatus)) {
-    statusMessage.textContent = STATUS_MESSAGES[submissionStatus];
-    statusMessage.dataset.status = submissionStatus;
-    statusMessage.hidden = false;
-    requestAnimationFrame(() => statusMessage.classList.add('is-visible'));
-    window.setTimeout(() => {
-      statusMessage.classList.remove('is-visible');
-      window.setTimeout(() => { statusMessage.hidden = true; }, 300);
-    }, 4500);
-  }
-</script>
 
 </html>

@@ -127,6 +127,7 @@ const artworks = [
     "medium": "Oil on Canvas",
     "price": 250,
     "detail_imgs": 2,
+    "detail_extension": "webp",
     "section": "paint",
     "subsection": 2024,
     "file": "ml-paris_SQKZ_Riley-Hoff.avif"
@@ -930,6 +931,7 @@ const artworks = [
     "medium": "Oil on Canvas",
     "price": 250,
     "detail_imgs": 1,
+    "detail_folder": "Palm-Oil_SQKZ_Riley-Hoff.jpg",
     "section": "paint",
     "subsection": "q",
     "file": "Palm-Oil_SQKZ_Riley-Hoff.jpg"
@@ -1150,6 +1152,7 @@ const artworks = [
     "medium": "Acylics on Canvas",
     "price": 1111,
     "detail_imgs": 1,
+    "detail_folder": "Rust_SQKZ_Riley-Hoff.jpg",
     "section": "paint",
     "subsection": 2019,
     "file": "Rust_SQKZ_Riley-Hoff.jpg"
@@ -1732,7 +1735,7 @@ const artworks = [
     "dimensions": "2 x 7in",
     "medium": "Collage",
     "price": 0,
-    "detail_imgs": 1,
+    "detail_imgs": 0,
     "section": "misc",
     "subsection": "collage",
     "file": "teal_SQKZ_Riley-Hoff.jpg"
