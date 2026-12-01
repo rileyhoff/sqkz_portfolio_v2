@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>SQKZ</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="author" content="Riley Hoff">
+  <meta name="description" content="SQKZ art portfolio website - Riley Hoff">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="msapplication-TileColor" content="#d80036">
+  <meta name="msapplication-config" content="/icon/browserconfig.xml">
+  <meta name="theme-color" content="#d80036">
+  <meta http-equiv="Cache-control" content="public">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icon/favicon-16x16.png">
+  <link rel="manifest" href="/icon/site.webmanifest">
+  <link rel="mask-icon" href="/icon/safari-pinned-tab.svg" color="#d80036">
+  <link rel="shortcut icon" href="/icon/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English:ital@0;1&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+  <link href="style_index.css" rel="stylesheet" type="text/css" media="screen">
+  <!--[if lt IE 9]>
+<script src="//html5shim.googlecode.com/sin/trunk/html5.js"></script>
+<![endif]-->
+</head>
+
+<body id="body" class="">
+  <nav>
+    <ul class="grid">
+      <li>SQKZ</li>
+      <li class="pages">
+        <ol>
+          <li><a href="./gallery.html#paint">Painting</a></li>
+          <li><a href="./gallery.html#draw">Drawing</a></li>
+          <li><a href="./gallery.html#misc">Misc</a></li>
+        </ol>
+      </li>
+      <li class="contact"><a href="#contact" id="contact-link">Contact</a></li>
+    </ul>
+  </nav>
+  <section id="artworks" class="grid">
+    <div class="left half">
+    <img src="./imgs/paint/silver-3_SQKZ_riley-hoff.avif" alt="Silver 3" class="art">
+    <img src="./imgs/paint/details/silver-3_SQKZ_riley-hoff/1.avif" alt="Silver 3" class="art detail">
+    </div>
+    <div class="right half scrollable">
+    <img src="./imgs/paint/swan2_SQKZ_Riley-Hoff.jpg" alt="Cohasset Impression" class="art">
+    <!-- <img src="./imgs/paint/details/swan2_SQKZ_Riley-Hoff/1.jpg" alt="Cohasset Impression" class="art detail"> -->
+    </div>
+  </section>
+
+  <!-- <section id="about">
+    <div class="about-content">
+      <img src="./imgs/profile_4.jpg" alt="profile-pic">
+      <p>Riley Hoff is an artist based in Brookyln, NY. They have a BA in Studio Arts from University of Vermont. Their
+        work explores themes of memory, the human experience and identity, primarily though the medium of oil painting
+        and charcoal. Additional mixed media and digital works can be found in the 'misc' section.<br><br><a
+          href="https://www.instagram.com/sqkz_/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+    </div>
+  </section> -->
+
+  <!-- <section id="contact">
+    <div class="header">
+      <div>Contact me</div>
+    </div>
+    <div class="contact-content">
+      <form action="/send" method="POST" id="contact_form" class="grid-container">
+        <div id="contact_name">
+          <input type="text" name="name" id="txt_name" placeholder="Your Name" required>
+          <label class="required" for="txt_name">Name</label>
+        </div>
+        <div id="contact_email">
+          <input type="email" name="email" id="txt_email" placeholder="Your Email" required>
+          <label class="required" for="txt_email">Email</label>
+        </div>
+        <div id="contact_phone">
+          <input type="tel" name="phone" id="txt_phone" placeholder="Your Phone (optional)"
+            pattern="\+?(?=(?:\D*\d){7,15}\D*$)[0-9.\s\(\)\-]+" maxlength="20" inputmode="tel" autocomplete="tel"
+            title="Enter 7 to 15 digits. You may use spaces, hyphens, parentheses, or a leading plus sign.">
+          <label for="txt_phone">Phone (optional)</label>
+        </div>
+        <div id="contact_message">
+          <textarea name="message" id="txt_message" placeholder="Your Message" required></textarea>
+          <label class="required" for="txt_message">Message</label>
+        </div>
+        <input type="hidden" name="art" id="art_id" value="">
+        <input type="hidden" name="return_to" value="index.html">
+        <input type="text" name="info" id="contact_info" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+        <input id="contact_submit" type="submit" value="Send">
+      </form>
+    </div>
+  </section>
+
+  <section id="inquiry-panel" class="inquiry-art" >
+    <div class="header">
+      <div id="art_title" class="title"></div>
+    </div>
+    <div id="art_sample">
+      <img id="sample_img" src="" alt="">
+    </div>
+  </section> -->
+
+  <img class="watermark-emoji" src="./icon/sqkzflower_sm.png" alt="">
+  <div class="version">
+    <p>sqkz</p>
+    <p>art porfolio site - v4.0</p>
+  </div>
+  <h2 id="sent_msg" role="status" hidden></h2>
+</body>
+<script>
+
+  const statusMessage = document.getElementById('sent_msg');
+  const submissionStatus = new URLSearchParams(window.location.search).get('status');
+  if (statusMessage && submissionStatus === 'sent') {
+    statusMessage.textContent = 'Your message was sent. Thank you for your interest! ♥';
+    statusMessage.dataset.status = 'sent';
+    statusMessage.hidden = false;
+    requestAnimationFrame(() => statusMessage.classList.add('is-visible'));
+  } else if (statusMessage && submissionStatus === 'error') {
+    statusMessage.textContent = 'There was a problem sending your message. Please try again.';
+    statusMessage.dataset.status = 'error';
+    statusMessage.hidden = false;
+    requestAnimationFrame(() => statusMessage.classList.add('is-visible'));
+  }
+  if (statusMessage && submissionStatus) {
+    window.setTimeout(() => {
+      statusMessage.classList.remove('is-visible');
+      window.setTimeout(() => { statusMessage.hidden = true; }, 300);
+    }, 4500);
+  }
+
+
+</script>
+
+</html>
