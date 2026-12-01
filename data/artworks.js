@@ -1135,6 +1135,17 @@ const artworks = [
     "file": "Arizona_SQKZ_Riley-Hoff.jpg"
   },
   {
+    "id": 181,
+    "title": "Glass",
+    "dimensions": "8 x 10 in",
+    "medium": "Oil on Aluminum",
+    "price": 150,
+    "detail_imgs": 3,
+    "section": "paint",
+    "subsection": 2026,
+    "file": "glass_SQKZ_Riley-Hoff.webp"
+  },
+  {
     "id": 103,
     "title": "Valentine",
     "dimensions": "10 x 10in",
