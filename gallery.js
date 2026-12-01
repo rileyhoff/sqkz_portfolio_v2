@@ -38,6 +38,10 @@
   const statusMessage = document.getElementById('sent_msg');
 
   pageLogo.addEventListener('click', () => {
+    if (mobileViewport.matches && !fullscreen.hidden) {
+      requestOverlayClose(fullscreen, closeFullscreen);
+      return;
+    }
     document.body.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
@@ -421,6 +425,7 @@
   let showDetailImages = false;
   let currentCategory;
   let currentSubcategory = 'all';
+  let isInitializing = true;
   let fullscreenReturnScrollY = 0;
   let lastOpenedArtwork;
   let lastContactTrigger;
@@ -673,7 +678,7 @@
   };
 
   // --- URL & overlay helpers ---
-  const updateUrl = (hash, { subcategory, art } = {}) => {
+  const updateUrl = (hash, { subcategory, art, overlay = null, push = false } = {}) => {
     const url = new URL(window.location.href);
     url.hash = hash;
 
@@ -691,7 +696,17 @@
       }
     }
 
-    window.history.replaceState(window.history.state, '', url.href);
+    const state = window.history.state && typeof window.history.state === 'object'
+      ? { ...window.history.state }
+      : {};
+    if (overlay) state.galleryOverlay = overlay;
+    else delete state.galleryOverlay;
+
+    if (push && !window.history.state?.galleryOverlay) {
+      window.history.pushState(state, '', url.href);
+    } else {
+      window.history.replaceState(state, '', url.href);
+    }
   };
 
   const overlayCloseHandlers = new WeakMap();
@@ -807,17 +822,20 @@
     setInquiryArtwork(null);
   };
 
-  const closeFullscreen = () => {
+  const closeFullscreen = (skipUrlSync = false) => {
     if (mobileViewport.matches && !mobileOverlayCloseAllowed) return;
     closeOverlay(fullscreen, () => {
       resetFullscreenState();
       syncOverlayBodyState();
+      if (!skipUrlSync && mobileViewport.matches && currentCategory) {
+        updateUrl(currentCategory, { subcategory: currentSubcategory });
+      }
       window.scrollTo(0, fullscreenReturnScrollY);
       lastOpenedArtwork?.focus({ preventScroll: true });
     });
   };
 
-  const closeAbout = () => {
+  const closeAbout = (skipUrlSync = false) => {
     if (mobileViewport.matches && !mobileOverlayCloseAllowed) return;
     if (aboutContainer.hidden || aboutContainer.classList.contains('fullscreen-closing')) return;
     restoreBioImageHover();
@@ -826,11 +844,13 @@
       resetAboutState();
       syncOverlayBodyState();
       setCategoryNavActive(true);
-      if (currentCategory) updateUrl(currentCategory, { subcategory: currentSubcategory });
+      if (currentCategory && !skipUrlSync) {
+        updateUrl(currentCategory, { subcategory: currentSubcategory });
+      }
     });
   };
 
-  const closeContact = () => {
+  const closeContact = (skipUrlSync = false) => {
     if (mobileViewport.matches && !mobileOverlayCloseAllowed) return;
     if (contactContainer.hidden || contactContainer.classList.contains('fullscreen-closing')) return;
     setNavLinkActive(contactLink, false);
@@ -838,11 +858,49 @@
       resetContactState();
       syncOverlayBodyState();
       setCategoryNavActive(true);
-      if (currentCategory) updateUrl(currentCategory, { subcategory: currentSubcategory });
+      if (currentCategory && !skipUrlSync) {
+        updateUrl(currentCategory, { subcategory: currentSubcategory });
+      }
       if (lastContactTrigger?.isConnected) lastContactTrigger.focus({ preventScroll: true });
       lastContactTrigger = null;
     });
   };
+
+  const requestOverlayClose = (overlay, close) => {
+    if (overlay.hidden || overlay.classList.contains('fullscreen-closing')) return;
+    if (mobileViewport.matches && window.history.state?.galleryOverlay) {
+      window.history.back();
+      return;
+    }
+
+    const previousCloseAllowed = mobileOverlayCloseAllowed;
+    mobileOverlayCloseAllowed = true;
+    try {
+      close();
+    } finally {
+      mobileOverlayCloseAllowed = previousCloseAllowed;
+    }
+  };
+
+  window.addEventListener('popstate', () => {
+    if (!mobileViewport.matches) return;
+    const close = !fullscreen.hidden
+      ? closeFullscreen
+      : !aboutContainer.hidden
+        ? closeAbout
+        : !contactContainer.hidden
+          ? closeContact
+          : null;
+    if (!close) return;
+
+    const previousCloseAllowed = mobileOverlayCloseAllowed;
+    mobileOverlayCloseAllowed = true;
+    try {
+      close(true);
+    } finally {
+      mobileOverlayCloseAllowed = previousCloseAllowed;
+    }
+  });
 
   const enableMobileDragToClose = (overlay, close) => {
     let touchStart = null;
@@ -947,7 +1005,10 @@
     setNavLinkActive(aboutLink, true);
     syncOverlayBodyState();
     setCategoryNavActive(false);
-    updateUrl('about');
+    updateUrl('about', {
+      overlay: mobileViewport.matches ? 'about' : null,
+      push: mobileViewport.matches && !isInitializing
+    });
   };
 
   const openContact = (artwork = null, triggerElement = null) => {
@@ -961,7 +1022,11 @@
     contactContainer.scrollTop = 0;
     setNavLinkActive(contactLink, true);
     syncOverlayBodyState();
-    updateUrl('contact', { art: artwork?.id ?? null });
+    updateUrl('contact', {
+      art: artwork?.id ?? null,
+      overlay: mobileViewport.matches ? 'contact' : null,
+      push: mobileViewport.matches && !isInitializing
+    });
     setCategoryNavActive(false);
     (contactNameInput || contactBackButton).focus({ preventScroll: true });
   };
@@ -1127,12 +1192,26 @@
     }
     fullscreen.hidden = false;
     syncOverlayBodyState();
+    if (mobileViewport.matches) {
+      updateUrl(currentCategory, {
+        subcategory: currentSubcategory,
+        overlay: 'fullscreen',
+        push: !isInitializing
+      });
+    }
     fullscreenBackButton.focus({ preventScroll: true });
   };
 
   fullscreenBackButton.addEventListener('click', closeFullscreen);
   aboutBackButton.addEventListener('click', closeAbout);
   contactBackButton.addEventListener('click', closeContact);
+  breadcrumbs.addEventListener('click', () => {
+    if (mobileViewport.matches && !fullscreen.hidden) {
+      requestOverlayClose(fullscreen, closeFullscreen);
+      return;
+    }
+    document.body.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   aboutLink.addEventListener('click', (event) => {
     event.preventDefault();
     openAbout();
@@ -1143,13 +1222,8 @@
   });
   galleryReturnLink.addEventListener('click', (event) => {
     event.preventDefault();
-    mobileOverlayCloseAllowed = true;
-    try {
-      if (!aboutContainer.hidden) closeAbout();
-      else if (!contactContainer.hidden) closeContact();
-    } finally {
-      mobileOverlayCloseAllowed = false;
-    }
+    if (!aboutContainer.hidden) requestOverlayClose(aboutContainer, closeAbout);
+    else if (!contactContainer.hidden) requestOverlayClose(contactContainer, closeContact);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
@@ -1435,6 +1509,7 @@
   } else if (initialHash === '#about') {
     openAbout();
   }
+  isInitializing = false;
 
   // --- Spam protection: set JS token and load timestamp on the contact form ---
   // Bots that don't execute JS will submit empty values, which PHP rejects.
