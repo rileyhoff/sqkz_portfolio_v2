@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Artwork uploader · SQKZ</title>
+  <link rel="stylesheet" href="https://use.typekit.net/mwa6qok.css">
+  <style>
+    :root {
+      --primary-color: #000;
+      --secondary-color: rgba(0, 0, 0, .5);
+      --secondary-color-light: #d8d8d8;
+      --text-color: #000;
+      --bg-color: rgb(249, 246, 240);
+      --body-font: "helvetica-neue-lt-pro", sans-serif;
+      --header-font: "EB Garamond", serif;
+      color-scheme: light;
+      font-family: var(--body-font), sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-size: 10px;
+      font-weight: 500;
+      text-rendering: optimizeLegibility;
+    }
+    body { padding: 24px; }
+    main { max-width: 900px; margin: 0 auto; }
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 0 12px;
+      border-bottom: 1px solid var(--secondary-color-light);
+      color: var(--secondary-color);
+      line-height: 1.5;
+    }
+    h1 {
+      margin: 28px 0 8px;
+      font-family: var(--body-font), sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .intro, .help { color: var(--secondary-color); line-height: 1.7; }
+    .intro { max-width: 620px; }
+    .local-note {
+      margin: 22px 0 28px;
+      padding: 12px 0;
+      border-top: 1px solid var(--secondary-color-light);
+      border-bottom: 1px solid var(--secondary-color-light);
+      color: var(--secondary-color);
+      line-height: 1.7;
+    }
+    .tabs {
+      display: flex;
+      gap: 20px;
+      margin: 24px 0 20px;
+      border-bottom: 1px solid var(--secondary-color-light);
+    }
+    .tab-button {
+      min-height: 36px;
+      padding: 8px 0;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      color: var(--secondary-color);
+    }
+    .tab-button:hover { border-bottom-color: var(--primary-color); }
+    .tab-button[aria-selected="true"] {
+      border-bottom-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+    form { display: grid; gap: 18px; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    label { display: grid; gap: 6px; color: var(--secondary-color); font-size: 1rem; text-transform: uppercase; }
+    label.full { grid-column: 1 / -1; }
+    input:not([type="file"]), select {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 2px;
+      border: 0;
+      border-bottom: 1px solid var(--secondary-color-light);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-color);
+      font: 500 14px/1.5 var(--body-font), sans-serif;
+      text-transform: none;
+      transition: border-color .2s linear;
+    }
+    .status-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .status-choices legend {
+      margin-bottom: 8px;
+      color: var(--secondary-color);
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+    .status-choices label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--primary-color);
+      cursor: pointer;
+    }
+    .status-choices input { accent-color: var(--primary-color); }
+    .custom-subsection { grid-column: 1 / -1; }
+    input[type="file"] {
+      width: 100%;
+      padding: 8px 0;
+      border: 0;
+      border-bottom: 1px solid var(--secondary-color-light);
+      color: var(--text-color);
+      font: 500 12px/1.5 var(--body-font), sans-serif;
+      text-transform: none;
+    }
+    input[type="file"]::file-selector-button {
+      margin: 0 12px 0 0;
+      padding: 7px 12px;
+      border: 1px solid var(--secondary-color-light);
+      border-radius: 0;
+      background: transparent;
+      color: var(--secondary-color);
+      font: 500 10px/1.4 var(--body-font), sans-serif;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .2s linear, color .2s linear;
+    }
+    input[type="file"]::file-selector-button:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+    input[type="file"]:focus-visible::file-selector-button {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 3px;
+    }
+    input:not([type="file"]):hover, select:hover, input[type="file"]:hover {
+      border-bottom-color: var(--secondary-color);
+    }
+    input:not([type="file"]):focus, select:focus, input[type="file"]:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 3px;
+      border-bottom-color: var(--primary-color);
+    }
+    input::placeholder { color: #888; opacity: 1; }
+    select { cursor: pointer; }
+    .preview {
+      display: none;
+      max-width: 220px;
+      max-height: 220px;
+      object-fit: contain;
+      background: rgba(0, 0, 0, .035);
+    }
+    .preview.visible { display: block; }
+    button {
+      justify-self: start;
+      min-height: 36px;
+      padding: 8px 24px;
+      border: 1px solid var(--primary-color);
+      border-radius: 0;
+      background: var(--primary-color);
+      color: var(--bg-color);
+      font: 500 10px/1.4 var(--body-font), sans-serif;
+      text-transform: uppercase;
+      transition: background-color .2s linear, color .2s linear;
+      cursor: pointer;
+    }
+    button:hover { background: transparent; color: var(--primary-color); }
+    button:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
+    button:disabled { opacity: .55; cursor: wait; }
+    #status { min-height: 24px; line-height: 1.7; }
+    #status.error { color: #d80036; }
+    #status.success { color: #087c34; }
+    #file-list { margin: 0; padding-left: 18px; color: var(--secondary-color); line-height: 1.8; overflow-wrap: anywhere; }
+    .order-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--secondary-color-light);
+    }
+    .order-toolbar p { margin: 0; color: var(--secondary-color); line-height: 1.7; }
+    #order-status { min-height: 24px; }
+    #order-status.error { color: #d80036; }
+    #order-status.success { color: #087c34; }
+    .order-list { margin: 0; padding: 0; list-style: none; }
+    .order-item {
+      display: grid;
+      grid-template-columns: 48px 64px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 82px;
+      border-bottom: 1px solid var(--secondary-color-light);
+      cursor: pointer;
+    }
+    .order-item.is-selected { background: rgba(0, 0, 0, .035); box-shadow: inset 2px 0 var(--primary-color); }
+    .order-item:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+    .order-position { display: flex; align-items: center; gap: 6px; color: var(--secondary-color); }
+    .order-number { min-width: 20px; text-align: right; }
+    .drag-handle {
+      width: 12px;
+      height: 18px;
+      flex: 0 0 12px;
+      background-image: radial-gradient(var(--secondary-color) 1px, transparent 1.5px);
+      background-size: 5px 5px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .order-item.is-dragging { opacity: .35; }
+    .order-image {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      background: rgba(0, 0, 0, .035);
+    }
+    .order-title { overflow-wrap: anywhere; }
+    .order-meta { margin-top: 5px; color: var(--secondary-color); }
+    .order-actions { display: flex; gap: 6px; }
+    .order-actions button { min-height: 30px; padding: 5px 9px; }
+    .order-actions button:disabled { border-color: var(--secondary-color-light); background: transparent; color: var(--secondary-color-light); }
+    .help { margin-top: 6px; font-size: 1rem; }
+    code { color: var(--primary-color); text-transform: none; }
+    @media (max-width: 560px) {
+      body { padding: 18px 16px; }
+      .masthead span:last-child { text-align: right; }
+      .fields { grid-template-columns: 1fr; }
+      label.full { grid-column: auto; }
+      .order-item { grid-template-columns: 44px 52px minmax(0, 1fr); gap: 8px; padding: 8px 0; }
+      .order-image { width: 52px; height: 52px; }
+      .order-actions { grid-column: 3; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="masthead">
+      <span>SQKZ · Artwork archive</span>
+      <span>Local uploader</span>
+    </div>
+    <h1>Artwork uploader</h1>
+    <p class="intro">Add an artwork to the files in this project. The image sizes and both data files are generated for you.</p>
+    <!-- <div class="local-note">
+      This page runs only on this computer. Nothing is sent to an AI service or uploaded to your website.
+      After it finishes, publish the listed files using your usual process.
+    </div> -->
+
+    <div class="tabs" role="tablist" aria-label="Artwork tools">
+      <button id="add-tab" class="tab-button" type="button" role="tab" aria-selected="true"
+        aria-controls="add-panel">Add artwork</button>
+      <button id="order-tab" class="tab-button" type="button" role="tab" aria-selected="false"
+        aria-controls="order-panel" tabindex="-1">Artwork order</button>
+    </div>
+
+    <section id="add-panel" role="tabpanel" aria-labelledby="add-tab">
+      <form id="artwork-form">
+        <div class="fields">
+          <label class="full">
+            Title
+            <input name="title" maxlength="120" required>
+          </label>
+          <label>
+            Dimensions
+            <input name="dimensions" maxlength="80" placeholder="9 x 12in">
+          </label>
+          <label>
+            Medium
+            <input name="medium" maxlength="120" placeholder="Oil on Canvas">
+          </label>
+          <label>
+            Price (optional)
+            <input id="price-input" name="price" type="number" min="1" step="1" placeholder="Leave blank to choose status">
+          </label>
+          <fieldset id="price-status" class="status-choices">
+            <legend>When no price is entered</legend>
+            <label><input type="radio" name="price_status" value="NFS" checked> NFS</label>
+            <label><input type="radio" name="price_status" value="sold"> Sold</label>
+            <label><input type="radio" name="price_status" value="hold"> Hold</label>
+          </fieldset>
+          <label>
+            Section
+            <select id="section-select" name="section" required>
+              <option value="paint">Painting</option>
+              <option value="draw">Drawing</option>
+              <option value="misc">Miscellaneous</option>
+            </select>
+          </label>
+          <label>
+            Year / subsection
+            <select id="subsection-select" name="subsection" required disabled>
+              <option value="">Loading subsections…</option>
+            </select>
+          </label>
+          <label id="custom-subsection-label" class="custom-subsection" hidden>
+            New subsection
+            <input id="custom-subsection" maxlength="80" placeholder="Enter a year or subsection">
+          </label>
+          <label class="full">
+            Main image
+            <input id="main-image" name="main-image" type="file" accept="image/*" required>
+            <span class="help">Creates full-size, 1000px, and 500px WebP files. Images are never enlarged.</span>
+            <img id="main-preview" class="preview" alt="Main image preview">
+          </label>
+          <label class="full">
+            Detail images (optional)
+            <input id="detail-images" name="detail-images" type="file" accept="image/*" multiple>
+            <span id="detail-count" class="help">Each detail image is resized to a maximum 1700px edge.</span>
+          </label>
+        </div>
+        <button id="submit-button" type="submit" disabled>Create artwork files</button>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul id="file-list" hidden></ul>
+    </section>
+
+    <section id="order-panel" role="tabpanel" aria-labelledby="order-tab" hidden>
+      <div class="order-toolbar">
+        <p id="order-count">Loading artwork order…</p>
+        <button id="save-order" type="button" disabled>Save order to data files</button>
+      </div>
+      <p class="help">Select an artwork row, then use the Up/Down arrow keys to move it. You can also drag from the grip.</p>
+      <p id="order-status" role="status" aria-live="polite"></p>
+      <ol id="artwork-order" class="order-list" aria-label="Artwork order"></ol>
+    </section>
+
+    <p class="help">Start this page from the project folder with <code>python3 tools/artwork_admin.py</code>. Stop it with Ctrl+C in Terminal.</p>
+  </main>
+
+  <script>
+    const form = document.querySelector('#artwork-form');
+    const mainInput = document.querySelector('#main-image');
+    const detailsInput = document.querySelector('#detail-images');
+    const preview = document.querySelector('#main-preview');
+    const detailCount = document.querySelector('#detail-count');
+    const submitButton = document.querySelector('#submit-button');
+    const status = document.querySelector('#status');
+    const fileList = document.querySelector('#file-list');
+    const sectionSelect = document.querySelector('#section-select');
+    const subsectionSelect = document.querySelector('#subsection-select');
+    const customSubsectionLabel = document.querySelector('#custom-subsection-label');
+    const customSubsectionInput = document.querySelector('#custom-subsection');
+    const priceInput = document.querySelector('#price-input');
+    const priceStatus = document.querySelector('#price-status');
+    const addTab = document.querySelector('#add-tab');
+    const orderTab = document.querySelector('#order-tab');
+    const addPanel = document.querySelector('#add-panel');
+    const orderPanel = document.querySelector('#order-panel');
+    const orderList = document.querySelector('#artwork-order');
+    const orderCount = document.querySelector('#order-count');
+    const orderStatus = document.querySelector('#order-status');
+    const saveOrderButton = document.querySelector('#save-order');
+
+    let managerData;
+    let artworkOrder = [];
+    let savedOrder = [];
+    let draggedRow = null;
+    let dragPointerId = null;
+    let selectedArtworkId = null;
+
+    function updateSubsections(preferredValue) {
+      const currentValue = preferredValue ?? subsectionSelect.value;
+      const subsectionValues = managerData?.subsections[sectionSelect.value] || [];
+      subsectionSelect.replaceChildren();
+
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Choose a subsection';
+      placeholder.disabled = true;
+      subsectionSelect.append(placeholder);
+
+      for (const value of subsectionValues) {
+        const option = document.createElement('option');
+        option.value = String(value);
+        option.textContent = String(value);
+        subsectionSelect.append(option);
+      }
+
+      const addNewOption = document.createElement('option');
+      addNewOption.value = '__new_subsection__';
+      addNewOption.textContent = 'Add a new subsection…';
+      subsectionSelect.append(addNewOption);
+      subsectionSelect.disabled = false;
+
+      if (subsectionValues.some((value) => String(value) === currentValue)) {
+        subsectionSelect.value = currentValue;
+      } else if (subsectionValues.length) {
+        subsectionSelect.value = String(subsectionValues[0]);
+      } else {
+        subsectionSelect.value = addNewOption.value;
+      }
+      updateCustomSubsection();
+    }
+
+    function updateCustomSubsection() {
+      const isCustom = subsectionSelect.value === '__new_subsection__';
+      customSubsectionLabel.hidden = !isCustom;
+      customSubsectionInput.required = isCustom;
+      if (!isCustom) customSubsectionInput.value = '';
+    }
+
+    function updatePriceStatus() {
+      priceStatus.hidden = priceInput.value.trim() !== '';
+    }
+
+    function updateOrderControls() {
+      const rows = Array.from(orderList.children);
+      rows.forEach((row, index) => {
+        row.querySelector('[data-move="up"]').disabled = index === 0;
+        row.querySelector('[data-move="down"]').disabled = index === rows.length - 1;
+        row.querySelector('.order-number').textContent = String(index + 1);
+        const selected = Number(row.dataset.artworkId) === selectedArtworkId;
+        row.classList.toggle('is-selected', selected);
+        row.tabIndex = selected || (selectedArtworkId === null && index === 0) ? 0 : -1;
+        if (selected) row.setAttribute('aria-current', 'true');
+        else row.removeAttribute('aria-current');
+        row.setAttribute(
+          'aria-label',
+          `Artwork ${index + 1} of ${rows.length}: ${row.querySelector('.order-title').textContent}. Use the Up or Down arrow key to move.`
+        );
+      });
+
+      const isDirty = artworkOrder.some((artwork, index) => artwork.id !== savedOrder[index]);
+      saveOrderButton.disabled = !isDirty;
+      orderCount.textContent = `${artworkOrder.length} artworks · ${isDirty ? 'Unsaved order changes' : 'Current gallery order'}`;
+    }
+
+    function selectArtwork(artworkId, focusRow = false) {
+      selectedArtworkId = artworkId;
+      updateOrderControls();
+      if (focusRow) {
+        orderList.querySelector(`[data-artwork-id="${artworkId}"]`)?.focus();
+      }
+    }
+
+    function moveArtwork(artworkId, direction) {
+      const fromIndex = artworkOrder.findIndex((artwork) => artwork.id === artworkId);
+      const toIndex = fromIndex + direction;
+      if (fromIndex < 0) return;
+      if (toIndex < 0 || toIndex >= artworkOrder.length) {
+        selectArtwork(artworkId, true);
+        return;
+      }
+
+      const [artwork] = artworkOrder.splice(fromIndex, 1);
+      artworkOrder.splice(toIndex, 0, artwork);
+      const row = orderList.children[fromIndex];
+      const target = orderList.children[toIndex];
+      if (direction < 0) orderList.insertBefore(row, target);
+      else orderList.insertBefore(row, target.nextSibling);
+      updateOrderControls();
+      orderList.children[toIndex].focus();
+      orderStatus.textContent = '';
+      orderStatus.className = '';
+    }
+
+    function insertAtSectionStart(artworks, artwork) {
+      const firstInSection = artworks.findIndex((item) => item.section === artwork.section);
+      artworks.splice(firstInSection < 0 ? artworks.length : firstInSection, 0, artwork);
+    }
+
+    function renderArtworkOrder(artworks) {
+      orderList.replaceChildren();
+      for (const artwork of artworks) {
+        const row = document.createElement('li');
+        row.className = 'order-item';
+        row.dataset.artworkId = String(artwork.id);
+
+        const position = document.createElement('div');
+        position.className = 'order-position';
+        const number = document.createElement('span');
+        number.className = 'order-number';
+        const dragHandle = document.createElement('span');
+        dragHandle.className = 'drag-handle';
+        dragHandle.title = 'Drag to reorder';
+        dragHandle.setAttribute('aria-hidden', 'true');
+        position.append(number, dragHandle);
+        row.append(position);
+
+        const image = document.createElement('img');
+        image.className = 'order-image';
+        image.src = `/image/${artwork.id}`;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        row.append(image);
+
+        const details = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'order-title';
+        title.textContent = artwork.title || 'Untitled';
+        const metadata = document.createElement('div');
+        metadata.className = 'order-meta';
+        metadata.textContent = `${artwork.section} · ${artwork.subsection}`;
+        details.append(title, metadata);
+        row.append(details);
+
+        const actions = document.createElement('div');
+        actions.className = 'order-actions';
+        for (const [direction, label] of [[-1, 'Up'], [1, 'Down']]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.move = direction < 0 ? 'up' : 'down';
+          button.textContent = label;
+          button.setAttribute('aria-label', `Move ${artwork.title || 'artwork'} ${label.toLowerCase()}`);
+          button.addEventListener('click', () => moveArtwork(artwork.id, direction));
+          actions.append(button);
+        }
+        row.append(actions);
+        orderList.append(row);
+      }
+      updateOrderControls();
+    }
+
+    orderList.addEventListener('click', (event) => {
+      const row = event.target.closest('.order-item');
+      if (row) selectArtwork(Number(row.dataset.artworkId), !event.target.closest('button'));
+    });
+
+    orderList.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      const row = event.target.closest('.order-item');
+      if (!row || event.target !== row) return;
+      event.preventDefault();
+      const artworkId = Number(row.dataset.artworkId);
+      selectedArtworkId = artworkId;
+      moveArtwork(artworkId, event.key === 'ArrowUp' ? -1 : 1);
+    });
+
+    function finishDragging() {
+      if (!draggedRow) return;
+      draggedRow.classList.remove('is-dragging');
+      const artworksById = new Map(artworkOrder.map((artwork) => [String(artwork.id), artwork]));
+      artworkOrder = Array.from(orderList.children, (row) => artworksById.get(row.dataset.artworkId));
+      draggedRow = null;
+      dragPointerId = null;
+      updateOrderControls();
+      orderStatus.textContent = '';
+      orderStatus.className = '';
+    }
+
+    orderList.addEventListener('pointerdown', (event) => {
+      const handle = event.target.closest('.drag-handle');
+      if (!handle || event.button !== 0) return;
+      draggedRow = handle.closest('.order-item');
+      dragPointerId = event.pointerId;
+      handle.setPointerCapture(event.pointerId);
+      draggedRow.classList.add('is-dragging');
+      event.preventDefault();
+    });
+
+    orderList.addEventListener('pointermove', (event) => {
+      if (!draggedRow || event.pointerId !== dragPointerId) return;
+      if (event.clientY < 48) window.scrollBy(0, -16);
+      else if (event.clientY > window.innerHeight - 48) window.scrollBy(0, 16);
+      const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('.order-item');
+      if (!target || target === draggedRow) return;
+      const bounds = target.getBoundingClientRect();
+      const insertAfter = event.clientY > bounds.top + bounds.height / 2;
+      orderList.insertBefore(draggedRow, insertAfter ? target.nextSibling : target);
+    });
+
+    orderList.addEventListener('pointerup', (event) => {
+      if (event.pointerId === dragPointerId) finishDragging();
+    });
+    orderList.addEventListener('pointercancel', finishDragging);
+
+    async function loadArtworkData() {
+      const response = await fetch('/api/artworks');
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Could not load artwork data.');
+      managerData = result;
+      artworkOrder = result.artworks;
+      savedOrder = artworkOrder.map((artwork) => artwork.id);
+      updateSubsections();
+      renderArtworkOrder(artworkOrder);
+      submitButton.disabled = false;
+    }
+
+    function activateTab(tab) {
+      const showOrder = tab === 'order';
+      addTab.setAttribute('aria-selected', String(!showOrder));
+      orderTab.setAttribute('aria-selected', String(showOrder));
+      addTab.tabIndex = showOrder ? -1 : 0;
+      orderTab.tabIndex = showOrder ? 0 : -1;
+      addPanel.hidden = showOrder;
+      orderPanel.hidden = !showOrder;
+    }
+
+    addTab.addEventListener('click', () => activateTab('add'));
+    orderTab.addEventListener('click', () => activateTab('order'));
+    document.querySelector('[role="tablist"]').addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const nextTab = event.key === 'Home' || event.key === 'ArrowLeft' ? addTab : orderTab;
+      nextTab.focus();
+      activateTab(nextTab === addTab ? 'add' : 'order');
+    });
+
+    sectionSelect.addEventListener('change', () => updateSubsections());
+    subsectionSelect.addEventListener('change', updateCustomSubsection);
+    priceInput.addEventListener('input', updatePriceStatus);
+
+    mainInput.addEventListener('change', () => {
+      const file = mainInput.files[0];
+      if (!file) {
+        preview.removeAttribute('src');
+        preview.classList.remove('visible');
+        return;
+      }
+      preview.src = URL.createObjectURL(file);
+      preview.classList.add('visible');
+    });
+
+    detailsInput.addEventListener('change', () => {
+      const count = detailsInput.files.length;
+      detailCount.textContent = count
+        ? `${count} detail image${count === 1 ? '' : 's'} selected.`
+        : 'Each detail image is resized to a maximum 1700px edge.';
+    });
+
+    function makeWebp(file, maxEdge) {
+      return createImageBitmap(file).then((bitmap) => {
+        const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext('2d');
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        return new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error('Your browser could not create a WebP image.'));
+          }, 'image/webp', 0.9);
+        });
+      });
+    }
+
+    saveOrderButton.addEventListener('click', async () => {
+      saveOrderButton.disabled = true;
+      orderStatus.textContent = 'Saving gallery order to both data files…';
+      orderStatus.className = '';
+      try {
+        const response = await fetch('/reorder', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order: artworkOrder.map((artwork) => artwork.id) })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not save artwork order.');
+        savedOrder = artworkOrder.map((artwork) => artwork.id);
+        orderStatus.textContent = `Saved the order for ${result.count} artworks to both data files.`;
+        orderStatus.className = 'success';
+      } catch (error) {
+        orderStatus.textContent = error.message || 'Could not save artwork order.';
+        orderStatus.className = 'error';
+      } finally {
+        updateOrderControls();
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = '';
+      status.className = '';
+      fileList.replaceChildren();
+      fileList.hidden = true;
+      submitButton.disabled = true;
+
+      try {
+        const main = mainInput.files[0];
+        const detailFiles = Array.from(detailsInput.files);
+        if (!main) throw new Error('Choose a main image.');
+        if (detailFiles.length > 30) throw new Error('Choose no more than 30 detail images.');
+
+        status.textContent = 'Resizing images in your browser…';
+        const payload = new FormData();
+        payload.append('metadata', JSON.stringify({
+          title: form.elements.title.value,
+          dimensions: form.elements.dimensions.value,
+          medium: form.elements.medium.value,
+          price: form.elements.price.value,
+          price_status: form.elements.price_status.value,
+          section: form.elements.section.value,
+          subsection: subsectionSelect.value === '__new_subsection__'
+            ? customSubsectionInput.value
+            : subsectionSelect.value
+        }));
+        payload.append('main_1700', await makeWebp(main, 1700), 'main.webp');
+        payload.append('main_1000', await makeWebp(main, 1000), '1000.webp');
+        payload.append('main_500', await makeWebp(main, 500), '500.webp');
+        for (let index = 0; index < detailFiles.length; index += 1) {
+          payload.append(`detail_${index + 1}`, await makeWebp(detailFiles[index], 1700), `${index + 1}.webp`);
+        }
+
+        status.textContent = 'Writing image and data files into the project…';
+        const response = await fetch('/upload', { method: 'POST', body: payload });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Artwork files could not be created.');
+
+        status.textContent = `Artwork #${result.id} added. Upload these files using your usual process:`;
+        status.className = 'success';
+        for (const path of result.files) {
+          const item = document.createElement('li');
+          item.textContent = path;
+          fileList.append(item);
+        }
+        fileList.hidden = false;
+        const artworkById = new Map(artworkOrder.map((artwork) => [artwork.id, artwork]));
+        artworkById.set(result.artwork.id, result.artwork);
+        const savedArtworkOrder = savedOrder.map((id) => artworkById.get(id));
+        insertAtSectionStart(savedArtworkOrder, result.artwork);
+        savedOrder = savedArtworkOrder.map((artwork) => artwork.id);
+        insertAtSectionStart(artworkOrder, result.artwork);
+        if (!managerData.subsections[result.artwork.section].some(
+          (value) => String(value) === String(result.artwork.subsection)
+        )) {
+          managerData.subsections[result.artwork.section].push(result.artwork.subsection);
+        }
+        renderArtworkOrder(artworkOrder);
+        form.reset();
+        preview.removeAttribute('src');
+        preview.classList.remove('visible');
+        detailCount.textContent = 'Each detail image is resized to a maximum 1700px edge.';
+        updateSubsections();
+        updatePriceStatus();
+      } catch (error) {
+        status.textContent = error.message || 'Artwork files could not be created.';
+        status.className = 'error';
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    loadArtworkData().catch((error) => {
+      status.textContent = error.message || 'Could not load artwork data.';
+      status.className = 'error';
+    });
+  </script>
+</body>
+</html>
