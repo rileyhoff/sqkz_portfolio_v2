@@ -1517,8 +1517,11 @@
     const tokenField = document.getElementById('form_token');
     const tsField = document.getElementById('form_ts');
     if (tokenField && tsField) {
-      // Simple deterministic token: reversed hostname + date string, base64-encoded.
-      const raw = [...location.hostname].reverse().join('') + new Date().toDateString();
+      const now = new Date();
+      const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const dateStamp = `${weekdays[now.getUTCDay()]} ${months[now.getUTCMonth()]} ${now.getUTCDate()} ${now.getUTCFullYear()}`;
+      const raw = [...location.host].reverse().join('') + dateStamp;
       tokenField.value = btoa(raw);
       tsField.value = Date.now();
     }

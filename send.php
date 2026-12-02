@@ -36,9 +36,9 @@ if ($honeypot !== '') {
 }
 
 // --- Spam protection 2: JS token (empty = no JS = likely bot) ---
-// Token is btoa(reversed hostname + date string), set by JS at page load.
+// Token is btoa(reversed host + UTC date), set by JS at page load.
 // We rebuild the expected value server-side and compare.
-$expectedRaw = strrev($_SERVER['HTTP_HOST'] ?? 'sqkz.art') . date('D M j Y');
+$expectedRaw = strrev($_SERVER['HTTP_HOST'] ?? 'sqkz.art') . gmdate('D M j Y');
 $expectedToken = base64_encode($expectedRaw);
 if ($token === '' || !hash_equals($expectedToken, $token)) {
     $redirect('error');
@@ -97,12 +97,41 @@ if ($phone !== '' && (
     $redirect('error');
 }
 
+$artworkName = $artParam === '' ? 'Not specified' : 'Unknown';
+if ($artParam !== '') {
+    $artworkDataPath = __DIR__ . '/data/Artwork_data_js.csv';
+    $artworkData = fopen($artworkDataPath, 'r');
+    if ($artworkData === false) {
+        error_log('Unable to open artwork data for contact email.');
+        $artworkName = 'Unavailable';
+    } else {
+        $columns = fgetcsv($artworkData);
+        $idColumn = $columns === false ? false : array_search('id', $columns, true);
+        $titleColumn = $columns === false ? false : array_search('title', $columns, true);
+
+        if ($idColumn === false || $titleColumn === false) {
+            error_log('Artwork data CSV is missing ID or title columns.');
+            $artworkName = 'Unavailable';
+        } else {
+            while (($row = fgetcsv($artworkData)) !== false) {
+                if (isset($row[$idColumn], $row[$titleColumn]) && trim($row[$idColumn]) === $artParam) {
+                    $artworkName = trim($row[$titleColumn]) ?: 'Unknown';
+                    break;
+                }
+            }
+        }
+
+        fclose($artworkData);
+    }
+}
+
 // --- Send email ---
 $emailBody  = $message . "\n\n";
 $emailBody .= "---\n" . $name . "\n";
 $emailBody .= "Email: "      . $email   . "\n";
 $emailBody .= "Phone: "      . $phone   . "\n";
 $emailBody .= "Artwork id: " . $artwork . "\n";
+$emailBody .= "Artwork name: " . $artworkName . "\n";
 
 $headers = "From: inquiry@sqkz.art\r\n";
 $subject = 'SQKZ - Art inquiry from ' . $name . '!';

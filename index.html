@@ -151,6 +151,8 @@
         <input type="hidden" name="art" id="art_id" value="">
         <input type="hidden" name="return_to" value="index.html">
         <input type="text" name="info" id="contact_info" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+        <input type="hidden" name="form_token" id="form_token" value="">
+        <input type="hidden" name="form_ts" id="form_ts" value="">
         <input id="contact_submit" type="submit" value="Send">
       </form>
     </div>
@@ -177,6 +179,19 @@
   <h2 id="sent_msg" role="status" hidden></h2>
 </body>
 <script>
+
+  (() => {
+    const tokenField = document.getElementById('form_token');
+    const tsField = document.getElementById('form_ts');
+    if (!tokenField || !tsField) return;
+
+    const now = new Date();
+    const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const dateStamp = `${weekdays[now.getUTCDay()]} ${months[now.getUTCMonth()]} ${now.getUTCDate()} ${now.getUTCFullYear()}`;
+    tokenField.value = btoa([...location.host].reverse().join('') + dateStamp);
+    tsField.value = Date.now();
+  })();
 
   const statusMessage = document.getElementById('sent_msg');
   const submissionStatus = new URLSearchParams(window.location.search).get('status');
