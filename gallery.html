@@ -53,14 +53,20 @@
           </button>
         </div>
         <div class="art-grid-size">
-          <span class="grid-icon grid-icon-small" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </span>
+          <button id="grid-size-decrease" class="grid-size-step" type="button" aria-label="Decrease artwork size"
+            aria-controls="grid-size-slider">
+            <span class="grid-icon grid-icon-small" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </button>
           <input id="grid-size-slider" type="range" min="0" max="5" step="1" value="2" aria-label="Artwork grid size"
             aria-valuetext="span 3">
-          <span class="grid-icon grid-icon-large" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
+          <button id="grid-size-increase" class="grid-size-step" type="button" aria-label="Increase artwork size"
+            aria-controls="grid-size-slider">
+            <span class="grid-icon grid-icon-large" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+          </button>
         </div>
       </div>
     </header>

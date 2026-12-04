@@ -7,6 +7,8 @@
   const mainImageViewButton = document.getElementById('main-image-view');
   const detailImageViewButton = document.getElementById('detail-image-view');
   const gridSizeSlider = document.getElementById('grid-size-slider');
+  const gridSizeDecreaseButton = document.getElementById('grid-size-decrease');
+  const gridSizeIncreaseButton = document.getElementById('grid-size-increase');
 
   const fullscreen = document.getElementById('fullscreen');
   const fullscreenBackColumn = fullscreen.querySelector('.fullscreen-back-column');
@@ -1387,6 +1389,8 @@
       0,
       Math.min(activeColumnSpans.length - 1, Math.round(Number(gridSizeSlider.value)))
     );
+    gridSizeDecreaseButton.disabled = gridSizeIndex === 0;
+    gridSizeIncreaseButton.disabled = gridSizeIndex === activeColumnSpans.length - 1;
     if (gridSizeIndex === currentGridSizeIndex) return;
     currentGridSizeIndex = gridSizeIndex;
 
@@ -1453,6 +1457,15 @@
   };
 
   window.addEventListener('resize', syncGridSizeScale);
+  const stepGridSize = (step) => {
+    const currentIndex = Math.round(Number(gridSizeSlider.value));
+    const nextIndex = Math.max(0, Math.min(activeColumnSpans.length - 1, currentIndex + step));
+    if (nextIndex === currentIndex) return;
+    gridSizeSlider.value = String(nextIndex);
+    gridSizeSlider.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  gridSizeDecreaseButton.addEventListener('click', () => stepGridSize(-1));
+  gridSizeIncreaseButton.addEventListener('click', () => stepGridSize(1));
   gridSizeSlider.addEventListener('input', () => updateGridSize());
   gridSizeSlider.addEventListener('change', () => {
     gridSizeSlider.value = String(Math.round(Number(gridSizeSlider.value)));
