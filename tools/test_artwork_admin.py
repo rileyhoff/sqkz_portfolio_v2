@@ -81,6 +81,62 @@ class ArtworkAdminTests(unittest.TestCase):
         with self.assertRaises(artwork_admin.ArtworkAdminError):
             artwork_admin._build_data_files(self.root, record)
 
+    def test_edit_updates_metadata_in_both_data_files_and_preserves_images(self):
+        metadata = artwork_admin._validate_metadata({
+            "title": "Updated title",
+            "dimensions": "12 x 16in",
+            "medium": "Oil",
+            "price": "250",
+            "section": "draw",
+            "subsection": "2026",
+        })
+
+        updated_js, updated_csv, updated_artwork = artwork_admin._build_edited_data(
+            self.root, 0, metadata
+        )
+        artwork_admin._write_data_files(self.root, (updated_js, updated_csv))
+
+        js_text = (self.root / "data" / "artworks.js").read_text(encoding="utf-8")
+        js_records = json.loads(js_text[js_text.index("["):js_text.rindex("]") + 1])
+        with (self.root / "data" / "Artwork_data_js.csv").open(newline="", encoding="utf-8") as file:
+            csv_records = list(csv.DictReader(file))
+        self.assertEqual(updated_artwork["id"], 0)
+        self.assertEqual(updated_artwork["file"], self.artwork["file"])
+        self.assertEqual(updated_artwork["detail_imgs"], self.artwork["detail_imgs"])
+        self.assertEqual(js_records[0]["title"], "Updated title")
+        self.assertEqual(csv_records[0]["title"], "Updated title")
+        self.assertEqual(js_records[0]["section"], "draw")
+        self.assertEqual(csv_records[0]["subsection"], "2026")
+
+    def test_edit_rejects_unknown_artwork_id(self):
+        metadata = artwork_admin._validate_metadata({
+            "title": "Updated",
+            "dimensions": "",
+            "medium": "",
+            "price": "",
+            "section": "paint",
+            "subsection": "2024",
+        })
+
+        with self.assertRaises(artwork_admin.ArtworkAdminError):
+            artwork_admin._build_edited_data(self.root, 99, metadata)
+
+    def test_edit_preserves_legacy_zero_price_without_allowing_it_for_uploads(self):
+        metadata = {
+            "title": "Updated",
+            "dimensions": "",
+            "medium": "",
+            "price": "0",
+            "section": "paint",
+            "subsection": "2024",
+        }
+
+        with self.assertRaises(artwork_admin.ArtworkAdminError):
+            artwork_admin._validate_metadata(metadata)
+        valid_metadata = artwork_admin._validate_metadata(metadata, allow_zero_price=True)
+        _, _, updated_artwork = artwork_admin._build_edited_data(self.root, 0, valid_metadata)
+        self.assertEqual(updated_artwork["price"], 0)
+
     def test_blank_price_uses_gallery_status_values(self):
         metadata = {
             "title": "Status test",

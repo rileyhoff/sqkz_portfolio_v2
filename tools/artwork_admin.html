@@ -80,6 +80,27 @@
       border-bottom-color: var(--primary-color);
       color: var(--primary-color);
     }
+    .btn {
+      background-color: transparent;
+      border: 1px solid var(--secondary-color-light);
+      color: var(--secondary-color);
+      font: 500 10px/1.4 var(--body-font), sans-serif;
+      text-transform: uppercase;
+      transition: border-color .2s linear, color .2s linear;
+    }
+    .btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+    .btn.btn-impact {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: var(--bg-color);
+      box-shadow: 0 0 0 var(--primary-color);
+      transition: box-shadow .2s linear, background-color .2s linear;
+    }
+    .btn.btn-impact:hover { box-shadow: 0 0 6px var(--primary-color); }
+    .btn.btn-impact:active {
+      box-shadow: inset 0 0 2px var(--primary-color);
+      background-color: #0000009b;
+    }
     form { display: grid; gap: 18px; }
     .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     label { display: grid; gap: 6px; color: var(--secondary-color); font-size: 1rem; text-transform: uppercase; }
@@ -235,8 +256,47 @@
     }
     .order-title { overflow-wrap: anywhere; }
     .order-meta { margin-top: 5px; color: var(--secondary-color); }
+    .order-price { margin-top: 5px; color: var(--secondary-color); }
     .order-actions { display: flex; gap: 6px; }
     .order-actions button { min-height: 30px; padding: 5px 9px; }
+    .order-actions button[data-move] { width: 30px; padding: 5px 0; font-size: 15px; line-height: 1; }
+    .detail-order-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .detail-order-item {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      border-bottom: 1px solid var(--secondary-color-light);
+      cursor: grab;
+    }
+    .detail-order-item.is-dragging { opacity: .4; }
+    .detail-order-item img { width: 48px; height: 48px; object-fit: cover; background: rgba(0, 0, 0, .035); }
+    .detail-order-item button { min-height: 30px; padding: 5px 9px; }
+    .detail-order-actions { display: flex; gap: 6px; }
+    .edit-fields { margin-bottom: 18px; }
+    #edit-dialog {
+      width: min(680px, calc(100% - 32px));
+      max-height: min(90vh, 900px);
+      overflow: auto;
+      padding: 24px;
+      border: 1px solid var(--secondary-color-light);
+      border-radius: 0;
+      background: var(--bg-color);
+      color: var(--text-color);
+    }
+    #edit-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+    .edit-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .edit-dialog-heading h2 {
+      margin: 0 0 18px;
+      font-family: var(--body-font), sans-serif;
+      font-size: 2rem;
+      text-transform: uppercase;
+    }
+    .edit-dialog-heading .btn { flex: 0 0 auto; }
+    #edit-status { min-height: 24px; line-height: 1.7; }
+    #edit-status.error { color: #d80036; }
+    #edit-status.success { color: #087c34; }
     .order-actions button:disabled { border-color: var(--secondary-color-light); background: transparent; color: var(--secondary-color-light); }
     .help { margin-top: 6px; font-size: 1rem; }
     code { color: var(--primary-color); text-transform: none; }
@@ -248,6 +308,9 @@
       .order-item { grid-template-columns: 44px 52px minmax(0, 1fr); gap: 8px; padding: 8px 0; }
       .order-image { width: 52px; height: 52px; }
       .order-actions { grid-column: 3; }
+      .detail-order-item { grid-template-columns: 40px minmax(0, 1fr); }
+      .detail-order-item img { width: 40px; height: 40px; }
+      .detail-order-actions { grid-column: 2; }
     }
   </style>
 </head>
@@ -323,7 +386,8 @@
           <label class="full">
             Detail images (optional)
             <input id="detail-images" name="detail-images" type="file" accept="image/*" multiple>
-            <span id="detail-count" class="help">Each detail image is resized to a maximum 1700px edge.</span>
+            <span id="detail-count" class="help">Each detail image is resized to a maximum 1700px edge. Drag images or use the buttons to set their order.</span>
+            <ol id="detail-order-list" class="detail-order-list" aria-label="Detail image upload order"></ol>
           </label>
         </div>
         <button id="submit-button" type="submit" disabled>Create artwork files</button>
@@ -345,10 +409,68 @@
     <p class="help">Start this page from the project folder with <code>python3 tools/artwork_admin.py</code>. Stop it with Ctrl+C in Terminal.</p>
   </main>
 
+  <dialog id="edit-dialog" aria-labelledby="edit-dialog-title">
+    <div class="edit-dialog-heading">
+      <div>
+        <h2 id="edit-dialog-title">Edit artwork</h2>
+        <p id="edit-artwork-heading" class="intro"></p>
+      </div>
+      <button id="close-edit-dialog" class="btn" type="button">Close</button>
+    </div>
+    <form id="edit-form">
+      <div class="fields edit-fields">
+        <label class="full">
+          Title
+          <input name="title" maxlength="120" required>
+        </label>
+        <label>
+          Dimensions
+          <input name="dimensions" maxlength="80" placeholder="9 x 12in">
+        </label>
+        <label>
+          Medium
+          <input name="medium" maxlength="120" placeholder="Oil on Canvas">
+        </label>
+        <label>
+          Price (optional)
+          <input id="edit-price-input" name="price" type="number" min="1" step="1" placeholder="Leave blank to choose status">
+        </label>
+        <fieldset id="edit-price-status" class="status-choices">
+          <legend>When no price is entered</legend>
+          <label><input type="radio" name="price_status" value="NFS" checked> NFS</label>
+          <label><input type="radio" name="price_status" value="sold"> Sold</label>
+          <label><input type="radio" name="price_status" value="hold"> Hold</label>
+        </fieldset>
+        <label>
+          Section
+          <select id="edit-section-select" name="section" required>
+            <option value="paint">Painting</option>
+            <option value="draw">Drawing</option>
+            <option value="misc">Miscellaneous</option>
+          </select>
+        </label>
+        <label>
+          Year / subsection
+          <select id="edit-subsection-select" name="subsection" required disabled>
+            <option value="">Choose an artwork first</option>
+          </select>
+        </label>
+        <label id="edit-custom-subsection-label" class="custom-subsection" hidden>
+          New subsection
+          <input id="edit-custom-subsection" maxlength="80" placeholder="Enter a year or subsection">
+        </label>
+      </div>
+      <button id="edit-submit-button" type="submit" disabled>Save artwork changes</button>
+    </form>
+    <p class="help">Editing updates artwork details only. Existing image files and detail-image order are unchanged.</p>
+    <p id="edit-status" role="status" aria-live="polite"></p>
+  </dialog>
+
   <script>
     const form = document.querySelector('#artwork-form');
     const mainInput = document.querySelector('#main-image');
     const detailsInput = document.querySelector('#detail-images');
+    const detailOrderList = document.querySelector('#detail-order-list');
     const preview = document.querySelector('#main-preview');
     const detailCount = document.querySelector('#detail-count');
     const submitButton = document.querySelector('#submit-button');
@@ -368,10 +490,26 @@
     const orderCount = document.querySelector('#order-count');
     const orderStatus = document.querySelector('#order-status');
     const saveOrderButton = document.querySelector('#save-order');
+    const editForm = document.querySelector('#edit-form');
+    const editDialog = document.querySelector('#edit-dialog');
+    const closeEditDialogButton = document.querySelector('#close-edit-dialog');
+    const editArtworkHeading = document.querySelector('#edit-artwork-heading');
+    const editSectionSelect = document.querySelector('#edit-section-select');
+    const editSubsectionSelect = document.querySelector('#edit-subsection-select');
+    const editCustomSubsectionLabel = document.querySelector('#edit-custom-subsection-label');
+    const editCustomSubsectionInput = document.querySelector('#edit-custom-subsection');
+    const editPriceInput = document.querySelector('#edit-price-input');
+    const editPriceStatus = document.querySelector('#edit-price-status');
+    const editSubmitButton = document.querySelector('#edit-submit-button');
+    const editStatus = document.querySelector('#edit-status');
 
     let managerData;
     let artworkOrder = [];
     let savedOrder = [];
+    let detailFiles = [];
+    let draggedDetailIndex = null;
+    let editingOriginalPrice = null;
+    let selectedEditArtworkId = null;
     let draggedRow = null;
     let dragPointerId = null;
     let selectedArtworkId = null;
@@ -417,8 +555,103 @@
       if (!isCustom) customSubsectionInput.value = '';
     }
 
+    function updateEditSubsections(preferredValue) {
+      const currentValue = preferredValue ?? editSubsectionSelect.value;
+      const subsectionValues = managerData?.subsections[editSectionSelect.value] || [];
+      editSubsectionSelect.replaceChildren();
+
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Choose a subsection';
+      placeholder.disabled = true;
+      editSubsectionSelect.append(placeholder);
+
+      for (const value of subsectionValues) {
+        const option = document.createElement('option');
+        option.value = String(value);
+        option.textContent = String(value);
+        editSubsectionSelect.append(option);
+      }
+
+      const addNewOption = document.createElement('option');
+      addNewOption.value = '__new_subsection__';
+      addNewOption.textContent = 'Add a new subsection…';
+      editSubsectionSelect.append(addNewOption);
+      editSubsectionSelect.disabled = !managerData;
+
+      if (subsectionValues.some((value) => String(value) === currentValue)) {
+        editSubsectionSelect.value = currentValue;
+      } else if (currentValue && currentValue !== '__new_subsection__') {
+        editSubsectionSelect.value = addNewOption.value;
+        editCustomSubsectionInput.value = currentValue;
+      } else if (subsectionValues.length) {
+        editSubsectionSelect.value = String(subsectionValues[0]);
+      } else {
+        editSubsectionSelect.value = addNewOption.value;
+      }
+      updateEditCustomSubsection();
+    }
+
+    function updateEditCustomSubsection() {
+      const isCustom = editSubsectionSelect.value === '__new_subsection__';
+      editCustomSubsectionLabel.hidden = !isCustom;
+      editCustomSubsectionInput.required = isCustom;
+      if (!isCustom) editCustomSubsectionInput.value = '';
+    }
+
     function updatePriceStatus() {
       priceStatus.hidden = priceInput.value.trim() !== '';
+    }
+
+    function updateEditPriceStatus() {
+      editPriceStatus.hidden = editPriceInput.value.trim() !== '';
+    }
+
+    function populateEditForm(artworkId = selectedEditArtworkId) {
+      const artwork = managerData?.artworks.find(
+        (item) => item.id === artworkId
+      );
+      editForm.reset();
+      editStatus.textContent = '';
+      editStatus.className = '';
+      if (!artwork) {
+        editingOriginalPrice = null;
+        editArtworkHeading.textContent = 'Choose Edit on an artwork in the Artwork order list.';
+        editSubsectionSelect.replaceChildren(new Option('Choose an artwork first', ''));
+        editSubsectionSelect.disabled = true;
+        editSubmitButton.disabled = true;
+        updateEditPriceStatus();
+        return;
+      }
+
+      selectedEditArtworkId = artwork.id;
+      editArtworkHeading.textContent = `Editing: ${artwork.title || 'Untitled'} · ${artwork.section} · ${artwork.subsection}`;
+      editForm.elements.title.value = artwork.title || '';
+      editForm.elements.dimensions.value = artwork.dimensions || '';
+      editForm.elements.medium.value = artwork.medium || '';
+      editSectionSelect.value = artwork.section;
+      updateEditSubsections(String(artwork.subsection));
+      editingOriginalPrice = artwork.price;
+      const legacyPriceStatuses = new Map([[0, 'NFS'], [1, 'hold'], [1111, 'sold']]);
+      const numericPrice = Number(artwork.price);
+      if (legacyPriceStatuses.has(numericPrice)) {
+        editForm.querySelector(`input[name="price_status"][value="${legacyPriceStatuses.get(numericPrice)}"]`).checked = true;
+      } else if (typeof artwork.price === 'number' || /^\d+$/.test(String(artwork.price))) {
+        editPriceInput.value = artwork.price;
+      } else {
+        const statusInput = Array.from(editForm.querySelectorAll('input[name="price_status"]'))
+          .find((input) => input.value === artwork.price);
+        (statusInput || editForm.querySelector('input[name="price_status"][value="NFS"]')).checked = true;
+      }
+      updateEditPriceStatus();
+      editSubmitButton.disabled = false;
+    }
+
+    function openArtworkEditor(artworkId) {
+      selectedEditArtworkId = artworkId;
+      populateEditForm(artworkId);
+      editDialog.showModal();
+      editForm.elements.title.focus();
     }
 
     function updateOrderControls() {
@@ -477,6 +710,56 @@
       artworks.splice(firstInSection < 0 ? artworks.length : firstInSection, 0, artwork);
     }
 
+    function moveDetailFile(fromIndex, toIndex) {
+      if (fromIndex < 0 || fromIndex >= detailFiles.length || toIndex < 0 || toIndex >= detailFiles.length) return;
+      const [file] = detailFiles.splice(fromIndex, 1);
+      detailFiles.splice(toIndex, 0, file);
+      renderDetailFiles();
+    }
+
+    function renderDetailFiles() {
+      for (const image of detailOrderList.querySelectorAll('img')) {
+        URL.revokeObjectURL(image.src);
+      }
+      detailOrderList.replaceChildren();
+      detailFiles.forEach((file, index) => {
+        const row = document.createElement('li');
+        row.className = 'detail-order-item';
+        row.draggable = true;
+        row.dataset.detailIndex = String(index);
+
+        const image = document.createElement('img');
+        image.src = URL.createObjectURL(file);
+        image.alt = '';
+        const name = document.createElement('span');
+        name.textContent = `${index + 1}. ${file.name}`;
+        const actions = document.createElement('div');
+        actions.className = 'detail-order-actions';
+        for (const [direction, label] of [[-1, 'Up'], [1, 'Down']]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn';
+          button.textContent = direction < 0 ? '↑' : '↓';
+          button.disabled = index + direction < 0 || index + direction >= detailFiles.length;
+          button.setAttribute('aria-label', `Move ${file.name} ${label.toLowerCase()}`);
+          button.addEventListener('click', () => moveDetailFile(index, index + direction));
+          actions.append(button);
+        }
+        row.append(image, name, actions);
+        detailOrderList.append(row);
+      });
+    }
+
+    function artworkPriceLabel(price) {
+      if (price === 1111 || price === 'sold') return 'Sold';
+      if (price === 1 || price === 'hold') return 'On hold';
+      if (price === 0 || price === 'NFS') return 'Not for sale';
+      const amount = Number(price);
+      return Number.isFinite(amount) && amount > 0
+        ? `Available · $${amount.toLocaleString()}`
+        : 'Not for sale';
+    }
+
     function renderArtworkOrder(artworks) {
       orderList.replaceChildren();
       for (const artwork of artworks) {
@@ -510,7 +793,10 @@
         const metadata = document.createElement('div');
         metadata.className = 'order-meta';
         metadata.textContent = `${artwork.section} · ${artwork.subsection}`;
-        details.append(title, metadata);
+        const price = document.createElement('div');
+        price.className = 'order-price';
+        price.textContent = artworkPriceLabel(artwork.price);
+        details.append(title, metadata, price);
         row.append(details);
 
         const actions = document.createElement('div');
@@ -518,12 +804,20 @@
         for (const [direction, label] of [[-1, 'Up'], [1, 'Down']]) {
           const button = document.createElement('button');
           button.type = 'button';
+          button.className = 'btn';
           button.dataset.move = direction < 0 ? 'up' : 'down';
-          button.textContent = label;
+          button.textContent = direction < 0 ? '↑' : '↓';
           button.setAttribute('aria-label', `Move ${artwork.title || 'artwork'} ${label.toLowerCase()}`);
           button.addEventListener('click', () => moveArtwork(artwork.id, direction));
           actions.append(button);
         }
+        const editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.className = 'btn btn-impact';
+        editButton.textContent = 'Edit';
+        editButton.setAttribute('aria-label', `Edit ${artwork.title || 'artwork'}`);
+        editButton.addEventListener('click', () => openArtworkEditor(artwork.id));
+        actions.append(editButton);
         row.append(actions);
         orderList.append(row);
       }
@@ -592,25 +886,37 @@
       savedOrder = artworkOrder.map((artwork) => artwork.id);
       updateSubsections();
       renderArtworkOrder(artworkOrder);
+      populateEditForm();
       submitButton.disabled = false;
     }
 
     function activateTab(tab) {
-      const showOrder = tab === 'order';
-      addTab.setAttribute('aria-selected', String(!showOrder));
-      orderTab.setAttribute('aria-selected', String(showOrder));
-      addTab.tabIndex = showOrder ? -1 : 0;
-      orderTab.tabIndex = showOrder ? 0 : -1;
-      addPanel.hidden = showOrder;
-      orderPanel.hidden = !showOrder;
+      const tabs = [
+        { name: 'add', button: addTab, panel: addPanel },
+        { name: 'order', button: orderTab, panel: orderPanel }
+      ];
+      for (const item of tabs) {
+        const selected = item.name === tab;
+        item.button.setAttribute('aria-selected', String(selected));
+        item.button.tabIndex = selected ? 0 : -1;
+        item.panel.hidden = !selected;
+      }
     }
 
     addTab.addEventListener('click', () => activateTab('add'));
     orderTab.addEventListener('click', () => activateTab('order'));
+    closeEditDialogButton.addEventListener('click', () => editDialog.close());
     document.querySelector('[role="tablist"]').addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
-      const nextTab = event.key === 'Home' || event.key === 'ArrowLeft' ? addTab : orderTab;
+      const tabs = [addTab, orderTab];
+      const currentIndex = tabs.indexOf(document.activeElement);
+      const nextIndex = event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? tabs.length - 1
+          : (currentIndex + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      const nextTab = tabs[nextIndex];
       nextTab.focus();
       activateTab(nextTab === addTab ? 'add' : 'order');
     });
@@ -618,6 +924,9 @@
     sectionSelect.addEventListener('change', () => updateSubsections());
     subsectionSelect.addEventListener('change', updateCustomSubsection);
     priceInput.addEventListener('input', updatePriceStatus);
+    editSectionSelect.addEventListener('change', () => updateEditSubsections());
+    editSubsectionSelect.addEventListener('change', updateEditCustomSubsection);
+    editPriceInput.addEventListener('input', updateEditPriceStatus);
 
     mainInput.addEventListener('change', () => {
       const file = mainInput.files[0];
@@ -631,10 +940,36 @@
     });
 
     detailsInput.addEventListener('change', () => {
-      const count = detailsInput.files.length;
+      detailFiles = Array.from(detailsInput.files);
+      renderDetailFiles();
+      const count = detailFiles.length;
       detailCount.textContent = count
-        ? `${count} detail image${count === 1 ? '' : 's'} selected.`
-        : 'Each detail image is resized to a maximum 1700px edge.';
+        ? `${count} detail image${count === 1 ? '' : 's'} selected. Drag images or use the buttons to set their order.`
+        : 'Each detail image is resized to a maximum 1700px edge. Drag images or use the buttons to set their order.';
+    });
+
+    detailOrderList.addEventListener('dragstart', (event) => {
+      const row = event.target.closest('.detail-order-item');
+      if (!row) return;
+      draggedDetailIndex = Number(row.dataset.detailIndex);
+      row.classList.add('is-dragging');
+      event.dataTransfer.effectAllowed = 'move';
+    });
+    detailOrderList.addEventListener('dragover', (event) => {
+      if (!event.target.closest('.detail-order-item')) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+    });
+    detailOrderList.addEventListener('drop', (event) => {
+      const row = event.target.closest('.detail-order-item');
+      if (!row || draggedDetailIndex === null) return;
+      event.preventDefault();
+      moveDetailFile(draggedDetailIndex, Number(row.dataset.detailIndex));
+      draggedDetailIndex = null;
+    });
+    detailOrderList.addEventListener('dragend', () => {
+      draggedDetailIndex = null;
+      detailOrderList.querySelector('.is-dragging')?.classList.remove('is-dragging');
     });
 
     function makeWebp(file, maxEdge) {
@@ -688,9 +1023,9 @@
 
       try {
         const main = mainInput.files[0];
-        const detailFiles = Array.from(detailsInput.files);
+        const detailFilesToUpload = detailFiles.slice();
         if (!main) throw new Error('Choose a main image.');
-        if (detailFiles.length > 30) throw new Error('Choose no more than 30 detail images.');
+        if (detailFilesToUpload.length > 30) throw new Error('Choose no more than 30 detail images.');
 
         status.textContent = 'Resizing images in your browser…';
         const payload = new FormData();
@@ -708,8 +1043,8 @@
         payload.append('main_1700', await makeWebp(main, 1700), 'main.webp');
         payload.append('main_1000', await makeWebp(main, 1000), '1000.webp');
         payload.append('main_500', await makeWebp(main, 500), '500.webp');
-        for (let index = 0; index < detailFiles.length; index += 1) {
-          payload.append(`detail_${index + 1}`, await makeWebp(detailFiles[index], 1700), `${index + 1}.webp`);
+        for (let index = 0; index < detailFilesToUpload.length; index += 1) {
+          payload.append(`detail_${index + 1}`, await makeWebp(detailFilesToUpload[index], 1700), `${index + 1}.webp`);
         }
 
         status.textContent = 'Writing image and data files into the project…';
@@ -731,6 +1066,7 @@
         insertAtSectionStart(savedArtworkOrder, result.artwork);
         savedOrder = savedArtworkOrder.map((artwork) => artwork.id);
         insertAtSectionStart(artworkOrder, result.artwork);
+        managerData.artworks = artworkOrder;
         if (!managerData.subsections[result.artwork.section].some(
           (value) => String(value) === String(result.artwork.subsection)
         )) {
@@ -740,7 +1076,9 @@
         form.reset();
         preview.removeAttribute('src');
         preview.classList.remove('visible');
-        detailCount.textContent = 'Each detail image is resized to a maximum 1700px edge.';
+        detailFiles = [];
+        renderDetailFiles();
+        detailCount.textContent = 'Each detail image is resized to a maximum 1700px edge. Drag images or use the buttons to set their order.';
         updateSubsections();
         updatePriceStatus();
       } catch (error) {
@@ -748,6 +1086,60 @@
         status.className = 'error';
       } finally {
         submitButton.disabled = false;
+      }
+    });
+
+    editForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      editSubmitButton.disabled = true;
+      editStatus.textContent = 'Saving artwork details to both data files…';
+      editStatus.className = '';
+      try {
+        const subsection = editSubsectionSelect.value === '__new_subsection__'
+          ? editCustomSubsectionInput.value
+          : editSubsectionSelect.value;
+        const priceStatusValue = editForm.elements.price_status.value;
+        const legacyStatusPrices = { NFS: 0, hold: 1, sold: 1111 };
+        const price = editPriceInput.value || (
+          Number(editingOriginalPrice) === legacyStatusPrices[priceStatusValue]
+            ? editingOriginalPrice
+            : ''
+        );
+        const response = await fetch('/edit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: selectedEditArtworkId,
+            metadata: {
+              title: editForm.elements.title.value,
+              dimensions: editForm.elements.dimensions.value,
+              medium: editForm.elements.medium.value,
+              price,
+              price_status: priceStatusValue,
+              section: editSectionSelect.value,
+              subsection
+            }
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Artwork changes could not be saved.');
+
+        const existingArtwork = managerData.artworks.find((item) => item.id === result.artwork.id);
+        Object.assign(existingArtwork, result.artwork);
+        if (!managerData.subsections[result.artwork.section].some(
+          (value) => String(value) === String(result.artwork.subsection)
+        )) {
+          managerData.subsections[result.artwork.section].push(result.artwork.subsection);
+        }
+        renderArtworkOrder(artworkOrder);
+        populateEditForm(result.artwork.id);
+        editStatus.textContent = 'Artwork details saved to both data files.';
+        editStatus.className = 'success';
+      } catch (error) {
+        editStatus.textContent = error.message || 'Artwork changes could not be saved.';
+        editStatus.className = 'error';
+      } finally {
+        editSubmitButton.disabled = selectedEditArtworkId === null;
       }
     });
 

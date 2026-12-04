@@ -33,15 +33,15 @@ const artworks = [
     "file": "silver-2_SQKZ_riley-hoff.avif"
   },
   {
-    "id": 3,
-    "title": "Springtime",
-    "dimensions": "9 x 12in",
-    "medium": "Oil on Board",
-    "price": 200,
-    "detail_imgs": 3,
+    "id": 10,
+    "title": "Beach Day",
+    "dimensions": "9 x 12 in",
+    "medium": "Oil on Aluminum Panel",
+    "price": "NFS",
+    "detail_imgs": 2,
     "section": "paint",
-    "subsection": 2024,
-    "file": "springtime_SQKZ_riley-hoff.webp"
+    "subsection": 2026,
+    "file": "maia-bw_SQKZ_Riley-Hoff.avif"
   },
   {
     "id": 4,
@@ -64,17 +64,6 @@ const artworks = [
     "section": "paint",
     "subsection": 2024,
     "file": "rouge_SQKZ_riley-hoff.webp"
-  },
-  {
-    "id": 10,
-    "title": "Beach Day",
-    "dimensions": "9 x 12in",
-    "medium": "Oil on Aluminum Panel",
-    "price": 200,
-    "detail_imgs": 2,
-    "section": "paint",
-    "subsection": 2026,
-    "file": "maia-bw_SQKZ_Riley-Hoff.avif"
   },
   {
     "id": 183,
@@ -114,7 +103,7 @@ const artworks = [
     "title": "Maia in Sicily",
     "dimensions": "9 x 12in",
     "medium": "Oil on Board",
-    "price": 0,
+    "price": 200,
     "detail_imgs": 2,
     "section": "paint",
     "subsection": 2026,
@@ -141,6 +130,17 @@ const artworks = [
     "section": "paint",
     "subsection": 2026,
     "file": "painted-porcelain_SQKZ_Riley-Hoff.webp"
+  },
+  {
+    "id": 3,
+    "title": "Springtime",
+    "dimensions": "9 x 12in",
+    "medium": "Oil on Board",
+    "price": 200,
+    "detail_imgs": 3,
+    "section": "paint",
+    "subsection": 2024,
+    "file": "springtime_SQKZ_riley-hoff.webp"
   },
   {
     "id": 9,

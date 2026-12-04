@@ -166,6 +166,39 @@ def _build_reordered_data(root, ordered_ids):
     return updated_js.encode("utf-8"), csv_buffer.getvalue().encode("utf-8")
 
 
+def _build_edited_data(root, artwork_id, metadata):
+    if not isinstance(artwork_id, int) or isinstance(artwork_id, bool):
+        raise ArtworkAdminError("Artwork ID must be an integer.")
+    js_text, csv_text, array_start, array_end, artworks, csv_rows = _read_artwork_files(root)
+    artwork = next((item for item in artworks if int(item["id"]) == artwork_id), None)
+    if artwork is None:
+        raise ArtworkAdminError("Artwork was not found. Reload and try again.")
+
+    updated_artwork = dict(artwork)
+    updated_artwork.update(metadata)
+    updated_artworks = [
+        updated_artwork if int(item["id"]) == artwork_id else item
+        for item in artworks
+    ]
+    newline = "\r\n" if "\r\n" in js_text else "\n"
+    updated_js = (
+        js_text[:array_start]
+        + json.dumps(updated_artworks, ensure_ascii=False, indent=2).replace("\n", newline)
+        + js_text[array_end + 1:]
+    )
+
+    updated_csv_rows = dict(csv_rows)
+    updated_csv_rows[artwork_id] = {
+        column: updated_artwork[column] for column in CSV_COLUMNS
+    }
+    csv_newline = "\r\n" if "\r\n" in csv_text else "\n"
+    csv_buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(csv_buffer, fieldnames=CSV_COLUMNS, lineterminator=csv_newline)
+    writer.writeheader()
+    writer.writerows(updated_csv_rows[int(item["id"])] for item in updated_artworks)
+    return updated_js.encode("utf-8"), csv_buffer.getvalue().encode("utf-8"), updated_artwork
+
+
 def _write_data_files(root, data_files):
     js_path = root / "data" / "artworks.js"
     csv_path = root / "data" / "Artwork_data_js.csv"
@@ -207,9 +240,12 @@ def _admin_artworks(root):
         items.append({
             "id": int(artwork["id"]),
             "title": artwork.get("title", ""),
+            "dimensions": artwork.get("dimensions", ""),
+            "medium": artwork.get("medium", ""),
             "section": section,
             "subsection": subsection,
             "price": artwork.get("price", 0),
+            "detail_imgs": artwork.get("detail_imgs", 0),
         })
     return {"subsections": subsections, "artworks": items}
 
@@ -246,7 +282,7 @@ def _slugify(title):
     return (slug or "artwork")[:64].rstrip("-") or "artwork"
 
 
-def _validate_metadata(value):
+def _validate_metadata(value, allow_zero_price=False):
     if not isinstance(value, dict):
         raise ArtworkAdminError("Artwork details were missing.")
 
@@ -283,7 +319,7 @@ def _validate_metadata(value):
         if isinstance(price_value, bool) or not re.fullmatch(r"[0-9]+", price_text):
             raise ArtworkAdminError("Price must be a whole number.")
         price = int(price_text)
-        if price < 1:
+        if price < 1 and not (allow_zero_price and price == 0):
             raise ArtworkAdminError("Enter a price greater than zero, or leave it blank and choose a status.")
     return {
         "title": title,
@@ -545,6 +581,26 @@ class ArtworkAdminHandler(BaseHTTPRequestHandler):
                 self._send_json(500, {"error": f"Could not save artwork order: {exc}"})
                 return
             self._send_json(200, {"count": len(payload["order"])})
+            return
+        if self.path == "/edit":
+            try:
+                content_length = int(self.headers.get("Content-Length", "0"))
+                if content_length <= 0 or content_length > 64 * 1024:
+                    raise ArtworkAdminError("Artwork edit request is empty or too large.")
+                payload = json.loads(self.rfile.read(content_length).decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ArtworkAdminError("Artwork edit request has an invalid format.")
+                metadata = _validate_metadata(payload.get("metadata"), allow_zero_price=True)
+                data_files = _build_edited_data(ROOT, payload.get("id"), metadata)
+                _write_data_files(ROOT, data_files[:2])
+            except (ValueError, UnicodeDecodeError, ArtworkAdminError) as exc:
+                self._send_json(400, {"error": str(exc) or "Artwork edit request is invalid."})
+                return
+            except (OSError, csv.Error) as exc:
+                self.log_error("Artwork edit failed: %s", exc)
+                self._send_json(500, {"error": f"Could not save artwork changes: {exc}"})
+                return
+            self._send_json(200, {"artwork": data_files[2]})
             return
         if self.path != "/upload":
             self._send_json(404, {"error": "Not found."})
