@@ -66,6 +66,39 @@ const artworks = [
     "file": "rouge_SQKZ_riley-hoff.webp"
   },
   {
+    "id": 10,
+    "title": "Beach Day",
+    "dimensions": "9 x 12in",
+    "medium": "Oil on Aluminum Panel",
+    "price": 200,
+    "detail_imgs": 2,
+    "section": "paint",
+    "subsection": 2026,
+    "file": "maia-bw_SQKZ_Riley-Hoff.avif"
+  },
+  {
+    "id": 183,
+    "title": "Alisal 2",
+    "dimensions": "22 x 28 in",
+    "medium": "Oil on Canvas",
+    "price": 500,
+    "detail_imgs": 2,
+    "section": "paint",
+    "subsection": 2026,
+    "file": "alisal-2_SQKZ_Riley-Hoff.webp"
+  },
+  {
+    "id": 182,
+    "title": "Bow",
+    "dimensions": "9 x 12 in",
+    "medium": "Oil on Wood Panel",
+    "price": "NFS",
+    "detail_imgs": 3,
+    "section": "paint",
+    "subsection": 2026,
+    "file": "bow_SQKZ_Riley-Hoff.webp"
+  },
+  {
     "id": 6,
     "title": "Fuji",
     "dimensions": "8 x 10in",
@@ -99,6 +132,17 @@ const artworks = [
     "file": "r_SQKZ_riley-hoff.webp"
   },
   {
+    "id": 185,
+    "title": "Painted Porcelain",
+    "dimensions": "11 x 14 in",
+    "medium": "Oil on Canvas",
+    "price": 200,
+    "detail_imgs": 2,
+    "section": "paint",
+    "subsection": 2026,
+    "file": "painted-porcelain_SQKZ_Riley-Hoff.webp"
+  },
+  {
     "id": 9,
     "title": "Reach",
     "dimensions": "9 x 12in",
@@ -108,17 +152,6 @@ const artworks = [
     "section": "paint",
     "subsection": 2026,
     "file": "reach_SQKZ_riley-hoff.avif"
-  },
-  {
-    "id": 10,
-    "title": "Beach Day",
-    "dimensions": "9 x 12in",
-    "medium": "Oil on Aluminum Panel",
-    "price": 200,
-    "detail_imgs": 2,
-    "section": "paint",
-    "subsection": 2026,
-    "file": "maia-bw_SQKZ_Riley-Hoff.avif"
   },
   {
     "id": 11,
@@ -483,6 +516,17 @@ const artworks = [
     "section": "paint",
     "subsection": 2022,
     "file": "Self-portrait-olive_SQKZ_Riley-Hoff.jpg"
+  },
+  {
+    "id": 184,
+    "title": "Cohasset Walk",
+    "dimensions": "9 x 12 in",
+    "medium": "Oil on Paper",
+    "price": 100,
+    "detail_imgs": 1,
+    "section": "paint",
+    "subsection": 2026,
+    "file": "cohasset-walk_SQKZ_Riley-Hoff.webp"
   },
   {
     "id": 44,
