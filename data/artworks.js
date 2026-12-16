@@ -1719,6 +1719,17 @@ const artworks = [
     "file": "At%20Sea_SQKZ_Riley-Hoff.jpg"
   },
   {
+    "id": 188,
+    "title": "Untitled",
+    "dimensions": "",
+    "medium": "Digital",
+    "price": "NFS",
+    "detail_imgs": 0,
+    "section": "misc",
+    "subsection": "photo",
+    "file": "untitled-3_SQKZ_Riley-Hoff.webp"
+  },
+  {
     "id": 151,
     "title": "Last Night I",
     "dimensions": "",
@@ -1873,6 +1884,17 @@ const artworks = [
     "file": "moneyy_SQKZ_Riley-Hoff.jpg"
   },
   {
+    "id": 186,
+    "title": "Untitled",
+    "dimensions": "",
+    "medium": "Digital",
+    "price": "NFS",
+    "detail_imgs": 0,
+    "section": "misc",
+    "subsection": "photo",
+    "file": "untitled_SQKZ_Riley-Hoff.webp"
+  },
+  {
     "id": 165,
     "title": "Untitled.",
     "dimensions": "Digital",
@@ -1893,6 +1915,17 @@ const artworks = [
     "section": "misc",
     "subsection": "photo",
     "file": "birthday_SQKZ_Riley-Hoff.jpg"
+  },
+  {
+    "id": 187,
+    "title": "Untitled",
+    "dimensions": "",
+    "medium": "Digital",
+    "price": "NFS",
+    "detail_imgs": 0,
+    "section": "misc",
+    "subsection": "photo",
+    "file": "untitled-2_SQKZ_Riley-Hoff.webp"
   },
   {
     "id": 167,
