@@ -829,7 +829,7 @@
     closeOverlay(fullscreen, () => {
       resetFullscreenState();
       syncOverlayBodyState();
-      if (!skipUrlSync && mobileViewport.matches && currentCategory) {
+      if (!skipUrlSync && currentCategory) {
         updateUrl(currentCategory, { subcategory: currentSubcategory });
       }
       window.scrollTo(0, fullscreenReturnScrollY);
@@ -1194,17 +1194,16 @@
     }
     fullscreen.hidden = false;
     syncOverlayBodyState();
-    if (mobileViewport.matches) {
-      updateUrl(currentCategory, {
-        subcategory: currentSubcategory,
-        overlay: 'fullscreen',
-        push: !isInitializing
-      });
-    }
+    updateUrl(currentCategory, {
+      subcategory: currentSubcategory,
+      art: artwork.id,
+      overlay: mobileViewport.matches ? 'fullscreen' : null,
+      push: mobileViewport.matches && !isInitializing
+    });
     fullscreenBackButton.focus({ preventScroll: true });
   };
 
-  fullscreenBackButton.addEventListener('click', closeFullscreen);
+  fullscreenBackButton.addEventListener('click', () => closeFullscreen());
   aboutBackButton.addEventListener('click', closeAbout);
   contactBackButton.addEventListener('click', closeContact);
   breadcrumbs.addEventListener('click', () => {
@@ -1496,6 +1495,9 @@
   const initialHash = window.location.hash;
   const searchParams = new URLSearchParams(window.location.search);
   const initialArtId = searchParams.get('art');
+  const requestedArtwork = initialArtId !== null
+    ? artworks.find((item) => String(item.id) === initialArtId) ?? null
+    : null;
   const subcategoryFromUrl = searchParams.get('subcategory');
   const selectedCategory = document.querySelector('.category > li.active > a[data-category]')?.dataset.category;
   const selectedSubcategory = document.querySelector(
@@ -1508,19 +1510,30 @@
     (link) => link.dataset.category === categoryFromUrl && link.dataset.subcategory === subcategoryFromUrl
   ));
 
-  const initialCategory = categoryFromUrl ?? selectedCategory;
-  const initialSubcategory = categoryFromUrl
-    ? (validSubcategoryFromUrl ? subcategoryFromUrl : 'all')
-    : selectedSubcategory ?? 'all';
+  const fullscreenArtwork = initialHash === '#contact' || initialHash === '#about'
+    ? null
+    : requestedArtwork;
+  const fullscreenArtworkFigure = fullscreenArtwork
+    ? Array.from(artworksContainer.querySelectorAll('.artwork')).find(
+      (figure) => figure.dataset.artworkId === String(fullscreenArtwork.id)
+    ) ?? null
+    : null;
+  const initialCategory = fullscreenArtworkFigure
+    ? fullscreenArtwork.section
+    : categoryFromUrl ?? selectedCategory;
+  const initialSubcategory = fullscreenArtworkFigure
+    ? String(fullscreenArtwork.subsection)
+    : categoryFromUrl
+      ? (validSubcategoryFromUrl ? subcategoryFromUrl : 'all')
+      : selectedSubcategory ?? 'all';
 
   if (initialCategory) filterArtworks(initialCategory, initialSubcategory);
   if (initialHash === '#contact') {
-    const initialArtwork = initialArtId !== null
-      ? artworks.find((item) => String(item.id) === initialArtId) ?? null
-      : null;
-    openContact(initialArtwork);
+    openContact(requestedArtwork);
   } else if (initialHash === '#about') {
     openAbout();
+  } else if (fullscreenArtworkFigure) {
+    openArtwork(fullscreenArtworkFigure);
   }
   isInitializing = false;
 
